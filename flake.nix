@@ -15,6 +15,13 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
         fenix-pkgs = fenix.packages.${system};
+
+        # Wayland/X11-style graphics libs only exist on Linux
+        linuxGraphicsLibs = with pkgs; [
+          wayland
+          libxkbcommon
+          libGL
+        ];
       in
       {
         devShells.default = pkgs.mkShell {
@@ -35,32 +42,23 @@
             openssl
             pkg-config
 
-            # Wayland graphics
-            wayland
-            libxkbcommon
-            libGL
-
             # Platform-specific additions
-          ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-            # macOS-specific (Darwin) dependencies
-            darwin.apple_sdk.frameworks.CoreServices
-          ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+            # macOS frameworks (CoreServices etc.) come with the default stdenv SDK;
+            # the old darwin.apple_sdk.frameworks.* stubs were removed from nixpkgs.
+          ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux (linuxGraphicsLibs ++ [
             # Linux-specific dependencies
-            glibc
-          ];
+            pkgs.glibc
+          ]);
 
           # Set up environment variables for OpenSSL detection
           shellHook = ''
             # Mimique the tmpfiles rule: `systemd.tmpfiles.rules = [ "d /run/user/%U/just 0755 %u users -" ];`
-            mkdir -m 0755 -p /run/user/$(id -u)/just
+            mkdir -m 0755 -p /run/user/$(id -u)/just 2>/dev/null || true
             mkdir -m 0755 -p ~/.rustup/downloads
 
-            export LD_LIBRARY_PATH=${pkgs.lib.makeLibraryPath [
-              pkgs.openssl
-              pkgs.wayland
-              pkgs.libxkbcommon
-              pkgs.libGL
-            ]}:$LD_LIBRARY_PATH
+            export LD_LIBRARY_PATH=${pkgs.lib.makeLibraryPath (
+              [ pkgs.openssl ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux linuxGraphicsLibs
+            )}:$LD_LIBRARY_PATH
             export PKG_CONFIG_PATH="${pkgs.openssl.dev}/lib/pkgconfig:$PKG_CONFIG_PATH"
 
             # For rustup/cargo builds
