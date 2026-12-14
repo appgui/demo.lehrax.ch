@@ -1,0 +1,71 @@
+[package]
+name = "platform_android"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "The Android package of the demo"
+
+# Everything is compiled for Android only; on other targets this is an empty library, so that
+# `cargo test --workspace` still works on a desktop.
+[lib]
+crate-type = ["cdylib"]
+
+# The capabilities `just build android <...>` chooses from; the names are those of the desktop app.
+# The window is always there. The permissions below are declared whatever is chosen: cargo-apk2
+# cannot vary them, so the demo asks only for the two it can use on a phone.
+[features]
+default = ["own_notification", "ui_client_web"]
+# The web UI the demo serves to browsers on this device: which ones src/lib.rs tells the framework
+# about, and which pages build.rs embeds.
+ui_client_web = []
+own_notification = ["appgui/notification", "demo_monitor/notification"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+appgui = { workspace = true }
+branding = { path = "../branding" }
+demo_monitor = { workspace = true }
+ui_client = { path = "../ui_client" }
+
+[build-dependencies]
+app_build = { workspace = true }
+
+# Read by cargo-apk2 (`just build android`). The framework's Java sources are compiled into the
+# package: MainActivity receives the answers of the permission and file dialogues.
+[package.metadata.android]
+package = "ch.lehrax.demo"
+apk_name = "demo"
+build_targets = ["aarch64-linux-android"]
+strip = "strip"
+use_aapt2 = true
+java_sources = "../../appgui.lehrax.ch/src/platform/mobile/android/java"
+# The icons: res/mipmap-*/ic_launcher_* (the launcher icon) and res/drawable-*/ic_stat_notify (the
+# status-bar icon). The PNGs are made from assets/*.svg by `just icons_make`.
+resources = "res"
+
+[package.metadata.android.sdk]
+min_sdk_version = 34
+target_sdk_version = 35
+
+# Reading another machine over HTTP, and the web UI served to a browser on this device.
+[[package.metadata.android.uses_permission]]
+name = "android.permission.INTERNET"
+
+# The notifications (appgui::notification). A dangerous permission from Android 13: MainActivity
+# asks. Declared whatever is chosen, as cargo-apk2 cannot vary the manifest.
+[[package.metadata.android.uses_permission]]
+name = "android.permission.POST_NOTIFICATIONS"
+
+[package.metadata.android.application]
+has_code = true
+icon = "@mipmap/ic_launcher"
+label = "demo"
+
+[[package.metadata.android.application.activity]]
+name = "ch.lehrax.appgui.MainActivity"
+label = "demo"
+launch_mode = "singleTask"
+config_changes = "orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|density|uiMode"
+
+[[package.metadata.android.application.activity.intent_filter]]
+actions = ["android.intent.action.MAIN"]
+categories = ["android.intent.category.LAUNCHER"]

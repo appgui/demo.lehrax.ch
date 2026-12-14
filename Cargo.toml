@@ -1,55 +1,83 @@
-[package]
-name = "feat_shared"
-version.workspace = true
-authors.workspace = true
-build = "build.rs"
-edition.workspace = true
-license-file.workspace = true
-publish = false
-
-# ---
-
-[build-dependencies]
-slint-build = "1.15"
-
-[dependencies]
-dirs = "5"
-lazy_static = { workspace = true }
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
-serde = { version = "1.0", features = ["derive"] }
-slint = { version = "1.15", default-features = false, features = ["std", "compat-1-2"] }
-sysinfo = "0.38"
-tokio = { workspace = true, features = ["rt-multi-thread"] }
-toml = "1"
-ureq = { version = "2", features = ["tls", "json"] }
-
-[lib]
-path = "src/lib.rs"
-crate-type = ["rlib"]
-
-[profile.release]
-codegen-units = 1
-debug = false
-debug-assertions = false
-incremental = false
-lto = true
-opt-level = 3
-overflow-checks = false
-panic = 'unwind'
-rpath = false
-strip = true
-
 [workspace]
-members = ["feat_android", "feat_desktop"]
 resolver = "3"
+members = ["branding", "demo_monitor", "platform_android", "ui_client"]
 
 [workspace.package]
-version = "1.0.1"
-authors = ["Mikhail Timofeev <mikko.timofeev@gmail.com>"]
+version = "1.1.0"
 edition = "2024"
-license-file = "./LICENSE"
-repository = "https://gitlab.com/appgui/appgui.gitlab.io"
 
+# The framework, checked out beside this repository.
 [workspace.dependencies]
-lazy_static = "1.5"
-tokio = { version = "1.49", features = ["rt", "time", "macros"] }
+app_build = { path = "../appgui.lehrax.ch/app_build" }
+# Every member shares the core, the desktop, phone and web platforms and the UI modules of the
+# framework; each adds the features of its own on top.
+appgui = { path = "../appgui.lehrax.ch", features = [
+  "core",
+  "platform_desktop",
+  "platform_mobile",
+  "platform_web",
+  "ui_client",
+] }
+branding = { path = "branding" }
+demo_monitor = { path = "demo_monitor" }
+serde = { version = "=1.0.230", features = ["derive"] }
+
+[package]
+name = "demo"
+version.workspace = true
+edition.workspace = true
+description = "A monitoring demo built on the appgui framework"
+
+# Who this application is, as the framework wants it (app_build). `branding` is generated from this.
+[package.metadata.appgui]
+title = "demo"
+# The colour of the plate in assets/icon.svg, behind icons that may not be transparent.
+icon_plate = "#0f172a"
+log_targets = ["demo", "demo_monitor", "platform_android", "ui_client"]
+
+# Made from assets/*.svg by `just icons_make` and not kept in git.
+[package.metadata.appgui.icons]
+window = "assets/icon_window.png"
+tray = "assets/icon_tray.png"
+tray_awake = "assets/icon_tray_awake.png"
+
+[features]
+default = []
+
+# The capabilities, as `just build` takes them, each mapped onto the framework's features. The demo
+# has one window and one page, and no camera, printer or sleep inhibitor: it never asks the host to
+# stay awake, so assets/icon_awake_*.svg are never shown.
+ui_client_native = ["dep:ui_client", "own_notification"]
+ui_client_web = ["own_notification"]
+# The framework sends them (`appgui`); the demo warns about a machine running out of memory
+# (`demo_monitor`).
+own_notification = ["appgui/notification", "demo_monitor/notification"]
+
+[dependencies]
+appgui = { workspace = true }
+branding = { path = "branding" }
+demo_monitor = { workspace = true }
+
+# The window.
+ui_client = { path = "ui_client", optional = true }
+
+# The pages as the demo serves them.
+[build-dependencies]
+app_build = { workspace = true, features = ["windows_icon"] }
+
+# Read by `cargo bundle` (cargo-bundle) for a macOS app: the icon is made into the .icns from these
+# PNGs, which `just icons_make` renders from assets/icon.svg.
+[package.metadata.bundle]
+name = "demo"
+identifier = "ch.lehrax.demo"
+icon = [
+  "assets/linux/hicolor/32x32/apps/demo.png",
+  "assets/linux/hicolor/64x64/apps/demo.png",
+  "assets/linux/hicolor/128x128/apps/demo.png",
+  "assets/linux/hicolor/256x256/apps/demo.png",
+  "assets/linux/hicolor/512x512/apps/demo.png",
+]
+
+[profile.release]
+opt-level = "s"
+lto = true

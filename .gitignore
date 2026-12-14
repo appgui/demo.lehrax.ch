@@ -1,16 +1,26 @@
-.cargo
-
-feat_desktop/assets
-
-feat_android/res
-feat_android/Cargo.toml
-feat_android/release.keystore
-feat_android/secret.env
-
-assets/*
-!assets/icon.svg
-
 target
+# The browser bundle
+/ui_client/web/pkg/
+# A matching wasm-bindgen-cli installed by the recipes when the one on the PATH is too old.
+.tools
+.env
+# Signing keys never belong here.
+*.keystore
+*.jks
+# Local cargo configuration (mirrors, credentials).
+.cargo
 
 # MacOS
 .DS_Store
+
+# Icons: the SVGs in assets/ are the source of truth. Everything below is made from them by
+# `just icons_make` (the build recipes do it when needed). What is written by hand is committed:
+# ui_client/web/manifest.webmanifest, assets/demo.desktop and feat_android/res/values.
+/assets/*.png
+/assets/*.ico
+/assets/linux/hicolor/
+/ui_client/web/icon.svg
+/ui_client/web/icon_*.png
+/ui_client/web/apple_touch_icon.png
+/ui_client/web/favicon.ico
+/feat_android/res/*/

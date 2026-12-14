@@ -1,16 +1,18 @@
+use app_build::{Desktop, Pages};
+
 fn main() {
-  eprintln!("DEBUG: ANDROID_HOME={:?}", std::env::var("ANDROID_HOME"));
-  eprintln!("DEBUG: ANDROID_SDK_ROOT={:?}", std::env::var("ANDROID_SDK_ROOT"));
+  println!("cargo:rerun-if-changed=build.rs");
+  let enabled = |feature: &str| std::env::var_os(format!("CARGO_FEATURE_{feature}")).is_some();
 
-  let path = std::env::var("ANDROID_HOME").unwrap() + "/platforms";
-  eprintln!("DEBUG: contents of {:?}", path);
-  if let Ok(entries) = std::fs::read_dir(&path) {
-    for entry in entries.flatten() {
-      eprintln!("  found: {:?}", entry.path());
-    }
-  } else {
-    eprintln!("  (directory missing)");
-  }
+  // The web UI. Its icons and wasm bundle are made by the `just` build recipes.
+  app_build::pages(&[Pages {
+    table: "VISITOR_PAGES",
+    folder: enabled("UI_CLIENT_WEB").then_some("ui_client/web"),
+  }]);
 
-  slint_build::compile("ui/app_window.slint").unwrap();
+  app_build::desktop_binary(&Desktop {
+    windows: enabled("UI_CLIENT_NATIVE"),
+    windows_icon: Some("assets/icon.ico"),
+    title: "demo",
+  });
 }

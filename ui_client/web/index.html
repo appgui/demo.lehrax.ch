@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>demo</title>
+    <!-- The icon, made from assets/icon.svg by `just icons_make`. Relative addresses, so that the
+         page also works from a static file host. -->
+    <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple_touch_icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#0f172a" />
+    <style>
+    html, body { margin: 0; height: 100%; }
+    /* `dvh` follows a phone browser's toolbar; `vh` is for browsers that do not know it. */
+    canvas { width: 100% !important; height: 100vh !important; height: 100dvh !important; display: block; }
+    </style>
+  </head>
+  <body>
+    <!-- Slint looks for a canvas with id="canvas" -->
+    <canvas id="canvas"></canvas>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

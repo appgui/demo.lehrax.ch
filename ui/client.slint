@@ -1,0 +1,398 @@
+import { ComboBox, LineEdit, Palette } from "std-widgets.slint";
+import { ThemeSelector } from "components/theme_selector.slint";
+import { FullscreenToggle } from "components/fullscreen_toggle.slint";
+import { LoginView } from "components/login_view.slint";
+
+// The one window of the demo, on the desktop and in a browser alike.
+//
+// Every `in-out` property is a piece of the shared state: the Rust side writes it, so what is on
+// the screen is what every other screen shows. Every `callback` is an edit the person asked for,
+// which the Rust side sends to the instance that owns the state. The window keeps only what no
+// other screen needs to know: what is half-typed in the settings, and which popups are open.
+export component MainWindow inherits Window {
+  title: "demo";
+  icon: @image-url("../assets/icon_window.png");
+  background: root.bg-primary;
+  preferred-width: 500px;
+  preferred-height: 500px;
+  min-width: 500px;
+  min-height: 500px;
+
+  // Which reading is shown: uptime, the warmth of the CPU or the memory that is free.
+  in-out property <int> display-mode: 0;
+  // That reading, already written out for people.
+  in-out property <string> display-value: "--";
+  // The colour scheme: auto, light or dark.
+  in-out property <int> theme-mode: 0;
+  // Where the reading comes from: this machine or another one.
+  in-out property <int> source-mode: 0;
+  // The address of that other machine.
+  in-out property <string> source-url: "";
+  // Set by the Rust side, which is the only one that knows what the window did.
+  in-out property <bool> is-fullscreen: false;
+  // A phone draws under its own bars unless it is told where they are. Nothing fills these in yet:
+  // the framework has no safe areas, and the Java helper the demo used to carry with it is gone.
+  in-out property <length> safe-inset-left: 0px;
+  in-out property <length> safe-inset-top: 0px;
+  in-out property <length> safe-inset-right: 0px;
+  in-out property <length> safe-inset-bottom: 0px;
+
+  // 0 shows the reading, 1 the sign-in. Nothing sends it to 1 yet: the demo has no way in from
+  // outside, so the sign-in cannot be reached. Kept because the login view is part of the demo.
+  in-out property <int> app-mode: 0;
+
+  callback set-display-mode(int);
+  callback set-theme-mode(int);
+  callback toggle-fullscreen();
+  callback quit();
+  callback connect-anonymous(string);
+  callback save-data-source(int, string);
+
+  property <int> pending-source-mode: 0;
+  property <string> pending-source-url: "";
+  property <bool> settings-open: false;
+
+  property <length> toolbar-height: 64px;
+  property <bool> is-dark:
+    root.theme-mode == 2 || (root.theme-mode == 0 && Palette.color-scheme == ColorScheme.dark);
+
+  property <color> bg-primary: root.is-dark ? #0f172a : #f8fafc;
+  property <color> bg-secondary: root.is-dark ? #1e293b : #e2e8f0;
+  property <color> text-primary: root.is-dark ? #f1f5f9 : #0f172a;
+  property <color> text-secondary: root.is-dark ? #94a3b8 : #64748b;
+  property <color> text-accent: root.is-dark ? #38bdf8 : #0284c7;
+  property <color> hover-bg: root.is-dark ? #334155 : #cbd5e1;
+  property <color> popup-bg: root.is-dark ? #1e293b : #ffffff;
+
+  VerticalLayout {
+    padding-top: root.safe-inset-top;
+    padding-left: root.safe-inset-left;
+    padding-right: root.safe-inset-right;
+
+    Rectangle {
+      vertical-stretch: 1;
+
+      if (root.app-mode == 0): normal-view := VerticalLayout {
+        padding: 32px;
+        spacing: 32px;
+        alignment: center;
+
+        VerticalLayout {
+          spacing: 6px;
+          Text {
+            text: root.display-value;
+            font-size: 44px;
+            color: root.text-accent;
+            horizontal-alignment: center;
+          }
+
+          Text {
+            text: root.source-mode == 0 ? "Local" : "Remote";
+            font-size: 18px;
+            color: root.text-secondary;
+            horizontal-alignment: center;
+          }
+        }
+
+        ComboBox {
+          model: ["Uptime", "CPU Temperature", "Free RAM"];
+          current-index: root.display-mode;
+          selected(value) => {
+            root.set-display-mode(self.current-index);
+          }
+        }
+      }
+
+      if (root.app-mode == 1): login-view := LoginView {
+        width: 100%;
+        height: 100%;
+        is-dark: root.is-dark;
+        connect => {
+          root.connect-anonymous(self.server-url);
+        }
+        cancel => {
+          root.app-mode = 0;
+        }
+      }
+    }
+
+    // The toolbar, always in sight.
+    Rectangle {
+      height: root.toolbar-height;
+      background: root.bg-secondary;
+
+      HorizontalLayout {
+        padding-left: 24px;
+        padding-right: 24px;
+        alignment: space-between;
+
+        VerticalLayout {
+          alignment: center;
+          ThemeSelector {
+            theme-mode: root.theme-mode;
+            icon-color: root.text-secondary;
+            hover-bg: root.hover-bg;
+            clicked => {
+              theme-popup.show();
+            }
+          }
+        }
+
+        VerticalLayout {
+          alignment: center;
+          menu-button := TouchArea {
+            clicked => {
+              submenu-popup.show();
+            }
+
+            Rectangle {
+              width: 36px;
+              height: 36px;
+              background: menu-button.has-hover ? root.hover-bg : transparent;
+              border-radius: 4px;
+              Image {
+                source: @image-url("../assets/icon_mono.svg");
+                width: 24px;
+                height: 24px;
+                colorize: root.text-secondary;
+              }
+            }
+          }
+        }
+
+        VerticalLayout {
+          alignment: center;
+          FullscreenToggle {
+            is-fullscreen: root.is-fullscreen;
+            icon-colour: root.text-secondary;
+            hover-bg: root.hover-bg;
+            clicked => {
+              root.toggle-fullscreen();
+            }
+          }
+        }
+      }
+    }
+
+    Rectangle {
+      height: root.safe-inset-bottom;
+      background: root.bg-secondary;
+    }
+  }
+
+  theme-popup := PopupWindow {
+    x: 24px;
+    y: root.height - root.toolbar-height - root.safe-inset-bottom - 130px;
+    width: 140px;
+    Rectangle {
+      background: root.popup-bg;
+      border-radius: 6px;
+      VerticalLayout {
+        padding: 4px;
+        TouchArea {
+          height: 36px;
+          clicked => {
+            theme-popup.close();
+            root.set-theme-mode(0);
+          }
+          Text {
+            text: "Auto";
+            color: root.text-primary;
+            x: 12px;
+            vertical-alignment: center;
+          }
+        }
+
+        TouchArea {
+          height: 36px;
+          clicked => {
+            theme-popup.close();
+            root.set-theme-mode(1);
+          }
+          Text {
+            text: "Light";
+            color: root.text-primary;
+            x: 12px;
+            vertical-alignment: center;
+          }
+        }
+
+        TouchArea {
+          height: 36px;
+          clicked => {
+            theme-popup.close();
+            root.set-theme-mode(2);
+          }
+          Text {
+            text: "Dark";
+            color: root.text-primary;
+            x: 12px;
+            vertical-alignment: center;
+          }
+        }
+      }
+    }
+  }
+
+  submenu-popup := PopupWindow {
+    x: (root.width - 150px) / 2;
+    y: root.height - root.toolbar-height - root.safe-inset-bottom - 90px;
+    width: 150px;
+    Rectangle {
+      background: root.popup-bg;
+      border-radius: 6px;
+      VerticalLayout {
+        padding: 4px;
+        settings-item := TouchArea {
+          height: 36px;
+          clicked => {
+            submenu-popup.close();
+            root.pending-source-mode = root.source-mode;
+            root.pending-source-url = root.source-url;
+            root.settings-open = true;
+          }
+          Rectangle {
+            background: settings-item.has-hover ? root.hover-bg : transparent;
+            border-radius: 4px;
+            Text {
+              text: "Settings";
+              color: root.text-primary;
+              x: 12px;
+              vertical-alignment: center;
+            }
+          }
+        }
+
+        exit-item := TouchArea {
+          height: 36px;
+          clicked => {
+            submenu-popup.close();
+            root.quit();
+          }
+          Rectangle {
+            background: exit-item.has-hover ? root.hover-bg : transparent;
+            border-radius: 4px;
+            Text {
+              text: "Exit";
+              color: root.text-primary;
+              x: 12px;
+              vertical-alignment: center;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // The settings, over everything else, until they are saved or dropped.
+  if root.settings-open: Rectangle {
+    x: 0;
+    y: 0;
+    width: root.width;
+    height: root.height;
+    background: #00000066;
+
+    // Takes every click outside the card, so that the card is not dismissed by a stray tap.
+    TouchArea {
+      width: 100%;
+      height: 100%;
+    }
+
+    VerticalLayout {
+      alignment: center;
+      HorizontalLayout {
+        alignment: center;
+        Rectangle {
+          width: 300px;
+          background: root.popup-bg;
+          border-radius: 8px;
+
+          VerticalLayout {
+            padding: 20px;
+            spacing: 12px;
+
+            Text {
+              text: "Settings";
+              color: root.text-primary;
+              font-size: 14px;
+              font-weight: 700;
+              horizontal-alignment: center;
+            }
+
+            ComboBox {
+              model: ["Local", "Remote"];
+              current-index: root.pending-source-mode;
+              selected(value) => {
+                root.pending-source-mode = self.current-index;
+              }
+            }
+
+            if root.pending-source-mode == 0: Rectangle {
+              height: 32px;
+              border-radius: 4px;
+              border-width: 1px;
+              border-color: root.text-secondary;
+              background: root.bg-secondary;
+              Text {
+                x: 8px;
+                text: "This machine";
+                color: root.text-secondary;
+                vertical-alignment: center;
+              }
+            }
+
+            url-input := LineEdit {
+              visible: root.pending-source-mode == 1;
+              height: root.pending-source-mode == 1 ? 32px : 0px;
+              text: root.pending-source-url;
+              placeholder-text: "https://...";
+              edited(t) => {
+                root.pending-source-url = t;
+              }
+            }
+
+            HorizontalLayout {
+              spacing: 8px;
+              height: 36px;
+
+              TouchArea {
+                horizontal-stretch: 1;
+                clicked => {
+                  root.save-data-source(root.pending-source-mode, root.pending-source-url);
+                  root.settings-open = false;
+                }
+                Rectangle {
+                  border-radius: 4px;
+                  background: root.text-accent;
+                  Text {
+                    text: "Save";
+                    color: white;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                  }
+                }
+              }
+
+              TouchArea {
+                horizontal-stretch: 1;
+                clicked => {
+                  root.settings-open = false;
+                }
+                Rectangle {
+                  border-radius: 4px;
+                  background: root.bg-secondary;
+                  Text {
+                    text: "Cancel";
+                    color: root.text-primary;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The colour a notification is tinted with: the glyph of assets/icon.svg. Read by the framework's
+     CoreService, which looks the name up and says nothing when a package has no such colour. -->
+<resources>
+  <color name="accent">#2379f4</color>
+</resources>

@@ -1,0 +1,26 @@
+[package]
+name = "demo_monitor"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "The demo: the state its screens share and the logic that fills it"
+
+[features]
+# Tells the person about the machine (low memory). Without it the demo only logs the same words.
+notification = ["appgui/notification"]
+
+[dependencies]
+appgui = { workspace = true }
+branding = { workspace = true }
+serde = { workspace = true }
+
+# A browser only needs the messages and the state, so the reading of a machine stays out of it.
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+dirs = "=7.0.0"
+log = "=0.4.35"
+sysinfo = "=0.38.4"
+toml = "=1.2.3"
+ureq = { version = "=2.12.1", features = ["tls", "json"] }
+
+[dev-dependencies]
+serde_json = "=1.0.157"

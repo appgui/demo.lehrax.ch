@@ -1,0 +1,12 @@
+[package]
+name = "branding"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "Generated from [package.metadata.appgui] of the root Cargo.toml"
+
+[dependencies]
+appgui = { workspace = true }
+
+[build-dependencies]
+app_build = { workspace = true }

@@ -1,68 +1,24 @@
 #!/usr/bin/env -S just --justfile
-# appGUI - Project Command Runner
+# demo. The recipes are the framework's; `just help` explains the words `run`, `build`, `release`
+# and `check` take.
 
 set dotenv-load
 set export
+set shell := ["sh", "-eu", "-c"]
 
-set quiet := true
-
-# desktop
-import "Justpart.desktop.just"
-import? "Justpart.desktop.linux.just"
-import? "Justpart.desktop.macos.just"
-import? "Justpart.desktop.windows.just"
-
-# mobile
-import? "Justpart.android.just"
-import? "Justpart.ios.just"
-
-# web
-import? "Justpart.web.just"
-
-_list:
+_:
   just --list
 
-_workspace_set:
-  #!/usr/bin/env sh
-  mkdir -p ./target 2> /dev/null \
-  || true
-  just _desktop_set
-  just _android_set
-  # just _ios_set
-  # just _web_set
+# What the demo can be built with, as its Cargo.toml maps each onto the framework's features.
+capabilities := "ui_client_native	the window of the desktop
+ui_client_web	the page for browsers
+own_notification	tray icon and notifications"
 
-env:
-  #!/usr/bin/env sh
-  env
+# Which crate builds the bundle of a web capability, the visitor UI first.
+web_packages := "ui_client_web=ui_client"
 
-native:
-  #!/usr/bin/env sh
-  rustc -Vv | grep 'host: ' | cut -d' ' -f2
+default_native_features := "ui_client_native own_notification"
+default_android_features := "own_notification ui_client_web"
 
-clean:
-  #!/usr/bin/env sh
-  just _workspace_set
-  cargo clean
-
-format:
-  #!/usr/bin/env sh
-  cargo fmt --all # essential formatting (Rust code)
-
-  if command -v slint-lsp > /dev/null \
-  && command -v dprint > /dev/null; then
-    :
-  else
-    echo '[INFO] Installing linters...'
-    just desktop_set_tools_dev
-  fi
-
-  slint-lsp format -i ui/**/*.slint
-  dprint fmt
-
-  echo '[DONE]'
-
-[unix]
-set shell := ["sh", "-c"]
-
-[windows]
-set shell := ["C:\\Program Files\\Git\\usr\\bin\\sh.exe", "-cu"]
+# The framework is checked out beside this repository.
+import "../appgui.lehrax.ch/Just_parts/app.just"

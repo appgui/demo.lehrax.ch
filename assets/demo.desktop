@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=demo
+Comment=A monitoring demo built on appgui
+# `just install_desktop` puts the full path of the binary here.
+Exec=demo
+# The icon theme name: the hicolor icons that `just install_desktop` installs.
+Icon=demo
+Terminal=false
+Categories=Utility;Monitor;
+# The window's application id (the package name): how the desktop matches a window to this entry.
+StartupWMClass=demo

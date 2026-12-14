@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon: the glyph over the dark plate. The foreground and the monochrome layer (the
+     themed icon of Android 13 and later) are PNGs made from assets/*.svg by `just icons_make`.
+     The minimum SDK is 34, so there is no pre-adaptive icon to provide. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+  <background android:drawable="@color/ic_launcher_background" />
+  <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+  <monochrome android:drawable="@mipmap/ic_launcher_monochrome" />
+</adaptive-icon>

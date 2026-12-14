@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The plate colour of assets/icon.svg (`icon_plate` of the root Cargo.toml). -->
+<resources>
+  <color name="ic_launcher_background">#0f172a</color>
+</resources>
