@@ -97,6 +97,7 @@
 
               # Tools
               just
+              gitleaks # `just secrets` scans with it
               cargo-audit # `just verify` reads the advisories with it
               jq # the recipes read names from `cargo metadata`
               fzf # `just run` and friends offer the capabilities to mark

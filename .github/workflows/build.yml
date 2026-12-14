@@ -111,7 +111,7 @@ jobs:
               cp "$file" release-artifacts/ || true
             fi
           done
-          find feat_android/target -name "*.apk" -type f 2>/dev/null | while read file; do
+          find platform_android/target -name "*.apk" -type f 2>/dev/null | while read file; do
             if [ -f "$file" ]; then
               cp "$file" release-artifacts/ || true
             fi

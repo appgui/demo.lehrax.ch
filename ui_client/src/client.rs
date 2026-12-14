@@ -38,7 +38,7 @@ impl VisitorClient {
   }
 
   /// Whether the demo has said who it is.
-  #[cfg_attr(any(target_family = "wasm", target_os = "android"), allow(dead_code))]
+  #[cfg_attr(target_family = "wasm", allow(dead_code))]
   pub(crate) fn welcomed(&self) -> bool {
     self.welcomed
   }

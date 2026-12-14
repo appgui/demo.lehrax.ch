@@ -3,10 +3,19 @@ target
 /ui_client/web/pkg/
 # A matching wasm-bindgen-cli installed by the recipes when the one on the PATH is too old.
 .tools
+# Secrets never belong here. `just secrets` fails if one of these rules goes: add to them, never take
+# one away. A template goes in as .env.example.
 .env
-# Signing keys never belong here.
+.env.*
+!.env.example
+*.env
 *.keystore
 *.jks
+*.p12
+*.pfx
+*.pem
+*.key
+**/.cargo/credentials*
 # Local cargo configuration (mirrors, credentials).
 .cargo
 
@@ -15,7 +24,8 @@ target
 
 # Icons: the SVGs in assets/ are the source of truth. Everything below is made from them by
 # `just icons_make` (the build recipes do it when needed). What is written by hand is committed:
-# ui_client/web/manifest.webmanifest, assets/demo.desktop and feat_android/res/values.
+# ui_client/web/manifest.webmanifest, assets/demo.desktop, platform_android/res/mipmap-anydpi and
+# platform_android/res/values.
 /assets/*.png
 /assets/*.ico
 /assets/linux/hicolor/
@@ -23,4 +33,9 @@ target
 /ui_client/web/icon_*.png
 /ui_client/web/apple_touch_icon.png
 /ui_client/web/favicon.ico
-/feat_android/res/*/
+/platform_android/res/mipmap-mdpi/
+/platform_android/res/mipmap-hdpi/
+/platform_android/res/mipmap-xhdpi/
+/platform_android/res/mipmap-xxhdpi/
+/platform_android/res/mipmap-xxxhdpi/
+/platform_android/res/drawable-*/

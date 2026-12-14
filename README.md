@@ -68,11 +68,17 @@ takes `own_notification ui_client_web`.
 just check native # type check
 just check web    # the same for the browser
 just test         # the tests of this app
-just lint native  # rustfmt and clippy, no warnings
+just lint native  # the secret check, then rustfmt and clippy without warnings
 just fmt          # dprint and rustfmt over the repository
+just secrets      # no secret in git, in the history or one `git add` from it
 just audit        # known advisories in the dependencies
 just clean
 ```
+
+Run `just secrets` before every commit. It fails if an ignore rule for secrets is missing, if a
+file named like a secret is tracked, unignored or in the history, or if `gitleaks` finds a secret
+inside a file. It recognises file names and well-known kinds of token, so it cannot promise to find
+a short password typed into ordinary source.
 
 ## Layout
 
@@ -83,7 +89,7 @@ just clean
 | `ui/client.slint`, `ui/components/` | the window and the page, in one Slint definition                             |
 | `ui_client/`                        | the Rust beside that Slint, and the files a browser loads (`ui_client/web/`) |
 | `branding/`                         | the identity, the icons and the log targets the root `Cargo.toml` states     |
-| `feat_android/`                     | the Android manifest and the resources                                       |
+| `platform_android/`                 | the Android package: its manifest, resources and entry point                 |
 
 ## Settings
 

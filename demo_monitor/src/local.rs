@@ -1,6 +1,8 @@
 //! Reading the machine this demo runs on.
 
-use sysinfo::{Components, MemoryRefreshKind, RefreshKind, System};
+#[cfg(not(target_os = "android"))]
+use sysinfo::Components;
+use sysinfo::{MemoryRefreshKind, RefreshKind, System};
 
 use crate::state::NO_VALUE;
 
@@ -78,10 +80,10 @@ fn thermal_zone() -> String {
     let Ok(raw) = std::fs::read_to_string(&temp_path) else {
       continue;
     };
-    let Ok(milli) = raw.trim().parse::<i32>() else {
+    let Ok(milli) = raw.trim().parse::<f32>() else {
       continue;
     };
-    let celsius = f32::from(milli) / 1000.0;
+    let celsius = milli / 1000.0;
     if (1.0..150.0).contains(&celsius) {
       return format!("{celsius:.1}°C");
     }

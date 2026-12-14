@@ -5,7 +5,10 @@
 //! All three show the same [`MainWindow`] and go through the same [`Host`], so what a person can
 //! do is the same wherever the demo runs.
 
+// A window behind a connection: a browser tab, or a desktop window of a running demo.
+#[cfg(any(target_family = "wasm", all(unix, not(target_os = "android"))))]
 mod client;
+#[cfg(any(target_family = "wasm", all(unix, not(target_os = "android"))))]
 mod connected;
 mod host;
 mod mirror;
