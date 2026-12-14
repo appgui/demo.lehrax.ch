@@ -68,7 +68,7 @@ takes `own_notification ui_client_web`.
 just check native # type check
 just check web    # the same for the browser
 just test         # the tests of this app
-just lint native  # the secret check, then rustfmt and clippy without warnings
+just lint         # secrets, formatting and clippy: desktop, browser and Android
 just fmt          # dprint and rustfmt over the repository
 just secrets      # no secret in git, in the history or one `git add` from it
 just audit        # known advisories in the dependencies
@@ -80,16 +80,29 @@ file named like a secret is tracked, unignored or in the history, or if `gitleak
 inside a file. It recognises file names and well-known kinds of token, so it cannot promise to find
 a short password typed into ordinary source.
 
+## Platforms
+
+| Platform | Folder                  | State                          |
+| -------- | ----------------------- | ------------------------------ |
+| Linux    | `platforms/desktop/`    | the main target                |
+| Android  | `platforms/android/`    | arm64                          |
+| Browser  | `platforms/web/client/` | the page a running demo serves |
+
+macOS and Windows are not verified. iOS is not supported.
+
 ## Layout
 
-| Path                                | What it is                                                                   |
-| ----------------------------------- | ---------------------------------------------------------------------------- |
-| `src/main.rs`                       | what this process is made of; the process itself is the framework's          |
-| `demo_monitor/`                     | the state the screens share and the logic that keeps it up to date           |
-| `ui/client.slint`, `ui/components/` | the window and the page, in one Slint definition                             |
-| `ui_client/`                        | the Rust beside that Slint, and the files a browser loads (`ui_client/web/`) |
-| `branding/`                         | the identity, the icons and the log targets the root `Cargo.toml` states     |
-| `platform_android/`                 | the Android package: its manifest, resources and entry point                 |
+The folders follow the framework's
+[application layout](../appgui.lehrax.ch/docs/application_layout.md).
+
+| Path            | What it is                                                       |
+| --------------- | ---------------------------------------------------------------- |
+| `demo_monitor/` | the state the screens share and the logic that keeps it current  |
+| `ui/slint/`     | the window and the page, in one Slint definition                 |
+| `ui/client/`    | the Rust beside that Slint (`ui_client`)                         |
+| `platforms/`    | what is particular to one platform, one folder each              |
+| `assets/`       | the icon sources and the desktop entry                           |
+| `branding/`     | the identity, icons and log targets the root `Cargo.toml` states |
 
 ## Settings
 

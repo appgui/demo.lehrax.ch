@@ -12,12 +12,12 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 appgui = { workspace = true }
-branding = { path = "../branding" }
+branding = { workspace = true }
 demo_monitor = { workspace = true }
 log = "=0.4.35"
 
 # Slint 1.19 renders Android with Skia, whose prebuilt libraries need NDK r30 or newer (an older one
-# builds and then crashes at start-up): see the NDK in the framework's Just_parts/android_tools.just.
+# builds and then crashes at start-up): see the NDK in the framework's Just_parts/android_sdk.just.
 # The windowing backend depends on the platform, so the features of `slint` are chosen per target:
 # the desktop and the browser take the defaults, Android the activity backend.
 [target.'cfg(not(target_os = "android"))'.dependencies]

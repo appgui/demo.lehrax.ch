@@ -22,9 +22,9 @@ own_notification = ["appgui/notification", "demo_monitor/notification"]
 
 [target.'cfg(target_os = "android")'.dependencies]
 appgui = { workspace = true }
-branding = { path = "../branding" }
+branding = { workspace = true }
 demo_monitor = { workspace = true }
-ui_client = { path = "../ui_client" }
+ui_client = { workspace = true }
 
 [build-dependencies]
 app_build = { workspace = true }
@@ -37,7 +37,7 @@ apk_name = "demo"
 build_targets = ["aarch64-linux-android"]
 strip = "strip"
 use_aapt2 = true
-java_sources = "../../appgui.lehrax.ch/src/platform/mobile/android/java"
+java_sources = "../../../appgui.lehrax.ch/src/platform/mobile/android/java"
 # The icons: res/mipmap-*/ic_launcher_* (the launcher icon) and res/drawable-*/ic_stat_notify (the
 # status-bar icon). The PNGs are made from assets/*.svg by `just icons_make`.
 resources = "res"

@@ -1,0 +1,42 @@
+[package]
+name = "demo"
+version.workspace = true
+edition.workspace = true
+description.workspace = true
+
+[features]
+default = []
+
+# The capabilities, as `just build` takes them, each mapped onto the framework's features. The demo
+# has one window and one page, and no camera, printer or sleep inhibitor: it never asks the host to
+# stay awake, so assets/icon_awake_*.svg are never shown.
+ui_client_native = ["dep:ui_client", "own_notification"]
+ui_client_web = ["own_notification"]
+# The framework sends them (`appgui`); the demo warns about a machine running out of memory
+# (`demo_monitor`).
+own_notification = ["appgui/notification", "demo_monitor/notification"]
+
+[dependencies]
+appgui = { workspace = true }
+branding = { workspace = true }
+demo_monitor = { workspace = true }
+
+# The window.
+ui_client = { workspace = true, optional = true }
+
+# The pages as the demo serves them.
+[build-dependencies]
+app_build = { workspace = true, features = ["windows_icon"] }
+
+# Read by `cargo bundle` (cargo-bundle) for a macOS app: the icon is made into the .icns from these
+# PNGs, which `just icons_make` renders from assets/icon.svg.
+[package.metadata.bundle]
+name = "demo"
+identifier = "ch.lehrax.demo"
+icon = [
+  "../../assets/linux/hicolor/32x32/apps/demo.png",
+  "../../assets/linux/hicolor/64x64/apps/demo.png",
+  "../../assets/linux/hicolor/128x128/apps/demo.png",
+  "../../assets/linux/hicolor/256x256/apps/demo.png",
+  "../../assets/linux/hicolor/512x512/apps/demo.png",
+]

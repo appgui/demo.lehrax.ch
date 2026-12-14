@@ -1,10 +1,19 @@
 [workspace]
 resolver = "3"
-members = ["branding", "demo_monitor", "platform_android", "ui_client"]
+members = [
+  "branding",
+  "demo_monitor",
+  "platforms/android",
+  "platforms/desktop",
+  "ui/client",
+]
+# What a bare `cargo run` or `cargo build` means.
+default-members = ["platforms/desktop"]
 
 [workspace.package]
 version = "1.1.0"
 edition = "2024"
+description = "A monitoring demo built on the appgui framework"
 
 # The framework, checked out beside this repository.
 [workspace.dependencies]
@@ -21,62 +30,22 @@ appgui = { path = "../appgui.lehrax.ch", features = [
 branding = { path = "branding" }
 demo_monitor = { path = "demo_monitor" }
 serde = { version = "=1.0.230", features = ["derive"] }
-
-[package]
-name = "demo"
-version.workspace = true
-edition.workspace = true
-description = "A monitoring demo built on the appgui framework"
+ui_client = { path = "ui/client" }
 
 # Who this application is, as the framework wants it (app_build). `branding` is generated from this.
-[package.metadata.appgui]
+[workspace.metadata.appgui]
+# The id of the application, and the name of its desktop package (platforms/desktop/).
+id = "demo"
 title = "demo"
 # The colour of the plate in assets/icon.svg, behind icons that may not be transparent.
 icon_plate = "#0f172a"
 log_targets = ["demo", "demo_monitor", "platform_android", "ui_client"]
 
 # Made from assets/*.svg by `just icons_make` and not kept in git.
-[package.metadata.appgui.icons]
+[workspace.metadata.appgui.icons]
 window = "assets/icon_window.png"
 tray = "assets/icon_tray.png"
 tray_awake = "assets/icon_tray_awake.png"
-
-[features]
-default = []
-
-# The capabilities, as `just build` takes them, each mapped onto the framework's features. The demo
-# has one window and one page, and no camera, printer or sleep inhibitor: it never asks the host to
-# stay awake, so assets/icon_awake_*.svg are never shown.
-ui_client_native = ["dep:ui_client", "own_notification"]
-ui_client_web = ["own_notification"]
-# The framework sends them (`appgui`); the demo warns about a machine running out of memory
-# (`demo_monitor`).
-own_notification = ["appgui/notification", "demo_monitor/notification"]
-
-[dependencies]
-appgui = { workspace = true }
-branding = { path = "branding" }
-demo_monitor = { workspace = true }
-
-# The window.
-ui_client = { path = "ui_client", optional = true }
-
-# The pages as the demo serves them.
-[build-dependencies]
-app_build = { workspace = true, features = ["windows_icon"] }
-
-# Read by `cargo bundle` (cargo-bundle) for a macOS app: the icon is made into the .icns from these
-# PNGs, which `just icons_make` renders from assets/icon.svg.
-[package.metadata.bundle]
-name = "demo"
-identifier = "ch.lehrax.demo"
-icon = [
-  "assets/linux/hicolor/32x32/apps/demo.png",
-  "assets/linux/hicolor/64x64/apps/demo.png",
-  "assets/linux/hicolor/128x128/apps/demo.png",
-  "assets/linux/hicolor/256x256/apps/demo.png",
-  "assets/linux/hicolor/512x512/apps/demo.png",
-]
 
 [profile.release]
 opt-level = "s"

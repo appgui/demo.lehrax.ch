@@ -54,7 +54,7 @@
           };
         };
 
-        # Versions as in the framework's Just_parts/android_tools.just; the platform is the target_sdk_version of platform_android.
+        # Versions as in the framework's Just_parts/android_sdk.just; the platform is the target_sdk_version of platforms/android.
         androidSdk =
           (androidPkgs.androidenv.composeAndroidPackages {
             platformVersions = [ "35" ];
@@ -98,7 +98,7 @@
               # Tools
               just
               gitleaks # `just secrets` scans with it
-              cargo-audit # `just verify` reads the advisories with it
+              cargo-audit # `just audit` reads the advisories with it
               jq # the recipes read names from `cargo metadata`
               fzf # `just run` and friends offer the capabilities to mark
               # Builds the browser bundle. Must match wasm-bindgen in Cargo.lock; if it does not,
