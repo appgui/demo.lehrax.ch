@@ -1,3 +1,3 @@
 fn main() {
-  app_build::branding("../..");
+  appgui_build::branding("../..");
 }

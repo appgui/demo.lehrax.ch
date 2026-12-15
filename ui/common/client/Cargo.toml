@@ -36,7 +36,7 @@ slint = { version = "=1.19.1", default-features = false, features = [
 wasm-bindgen = "=0.2.130"
 
 [build-dependencies]
-app_build = { workspace = true, features = ["ui"] }
+appgui_build = { workspace = true, features = ["ui"] }
 
 [dev-dependencies]
 i-slint-backend-testing = "=1.19.1"

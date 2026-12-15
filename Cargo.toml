@@ -23,7 +23,6 @@ excessive_nesting = "warn"
 
 # The framework, checked out beside this repository.
 [workspace.dependencies]
-app_build = { path = "../appgui.lehrax.ch/app_build" }
 # Every member shares the core, the desktop, phone and web platforms and the UI modules of the
 # framework; each adds the features of its own on top.
 appgui = { path = "../appgui.lehrax.ch", features = [
@@ -33,11 +32,12 @@ appgui = { path = "../appgui.lehrax.ch", features = [
   "platform_web",
   "ui_client",
 ] }
+appgui_build = { path = "../appgui.lehrax.ch/build_support" }
 demo_monitor = { path = "controller/common" }
 serde = { version = "=1.0.230", features = ["derive"] }
 ui_client = { path = "ui/common/client" }
 
-# Who this application is, as the framework wants it (app_build). `demo_monitor::branding` is generated from this.
+# Who this application is, as the framework wants it (appgui_build). `demo_monitor::branding` is generated from this.
 [workspace.metadata.appgui]
 # The id of the application, and the name of its desktop package (controller/desktop/).
 id = "demo"

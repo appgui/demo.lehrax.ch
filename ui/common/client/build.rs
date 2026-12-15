@@ -9,6 +9,6 @@ fn main() {
   ] {
     println!("cargo:rerun-if-changed={path}");
   }
-  app_build::build_date();
-  app_build::compile_ui("../slint/client.slint", Some("../../../translations"));
+  appgui_build::build_date();
+  appgui_build::compile_ui("../slint/client.slint", Some("../../../translations"));
 }

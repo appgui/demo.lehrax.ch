@@ -28,7 +28,7 @@ ui_client = { workspace = true, optional = true }
 
 # The pages as the demo serves them.
 [build-dependencies]
-app_build = { workspace = true, features = ["windows_icon"] }
+appgui_build = { workspace = true, features = ["windows_icon"] }
 
 # Read by `cargo bundle` (cargo-bundle) for a macOS app: the icon is made into the .icns from these
 # PNGs, which `just icons_make` renders from assets/icon.svg.

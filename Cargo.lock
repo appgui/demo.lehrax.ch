@@ -260,21 +260,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
 
 [[package]]
-name = "app_build"
-version = "1.1.0"
-dependencies = [
- "slint-build",
- "toml",
- "winresource",
- "yaml-rust2",
-]
-
-[[package]]
 name = "appgui"
 version = "1.1.0"
 dependencies = [
  "android_logger",
- "app_build",
+ "appgui_build",
  "dirs",
  "httparse",
  "image",
@@ -298,6 +288,16 @@ dependencies = [
  "wasm-bindgen-futures",
  "web-sys",
  "zbus 6.6.0",
+]
+
+[[package]]
+name = "appgui_build"
+version = "1.1.0"
+dependencies = [
+ "slint-build",
+ "toml",
+ "winresource",
+ "yaml-rust2",
 ]
 
 [[package]]
@@ -1087,8 +1087,8 @@ checksum = "be1e0bca6c3637f992fc1cc7cbc52a78c1ef6db076dbf1059c4323d6a2048376"
 name = "demo"
 version = "1.1.0"
 dependencies = [
- "app_build",
  "appgui",
+ "appgui_build",
  "demo_monitor",
  "ui_client",
 ]
@@ -1097,8 +1097,8 @@ dependencies = [
 name = "demo_monitor"
 version = "1.1.0"
 dependencies = [
- "app_build",
  "appgui",
+ "appgui_build",
  "dirs",
  "log",
  "serde",
@@ -3811,8 +3811,8 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 name = "platform_android"
 version = "1.1.0"
 dependencies = [
- "app_build",
  "appgui",
+ "appgui_build",
  "demo_monitor",
  "ui_client",
 ]
@@ -5204,8 +5204,8 @@ dependencies = [
 name = "ui_client"
 version = "1.1.0"
 dependencies = [
- "app_build",
  "appgui",
+ "appgui_build",
  "demo_monitor",
  "i-slint-backend-testing",
  "log",

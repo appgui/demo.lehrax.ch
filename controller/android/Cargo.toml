@@ -29,7 +29,7 @@ demo_monitor = { workspace = true }
 ui_client = { workspace = true }
 
 [build-dependencies]
-app_build = { workspace = true }
+appgui_build = { workspace = true }
 
 # Read by cargo-apk2 (`just build android`). The framework's Java sources are compiled into the
 # package: MainActivity receives the answers of the permission and file dialogues.
