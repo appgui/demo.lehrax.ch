@@ -658,14 +658,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "branding"
-version = "1.1.0"
-dependencies = [
- "app_build",
- "appgui",
-]
-
-[[package]]
 name = "bumpalo"
 version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1097,7 +1089,6 @@ version = "1.1.0"
 dependencies = [
  "app_build",
  "appgui",
- "branding",
  "demo_monitor",
  "ui_client",
 ]
@@ -1106,8 +1097,8 @@ dependencies = [
 name = "demo_monitor"
 version = "1.1.0"
 dependencies = [
+ "app_build",
  "appgui",
- "branding",
  "dirs",
  "log",
  "serde",
@@ -3822,7 +3813,6 @@ version = "1.1.0"
 dependencies = [
  "app_build",
  "appgui",
- "branding",
  "demo_monitor",
  "ui_client",
 ]
@@ -5216,7 +5206,6 @@ version = "1.1.0"
 dependencies = [
  "app_build",
  "appgui",
- "branding",
  "demo_monitor",
  "i-slint-backend-testing",
  "log",

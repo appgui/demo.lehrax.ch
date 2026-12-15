@@ -38,7 +38,7 @@ fn directory() -> Option<PathBuf> {
   // The same place the framework keeps the files of a desktop application, one directory per app.
   #[cfg(not(target_os = "android"))]
   {
-    dirs::config_dir().map(|base| base.join(branding::IDENTITY.id))
+    dirs::config_dir().map(|base| base.join(crate::branding::IDENTITY.id))
   }
   // A phone has no configuration directory of its own; it was told, or nothing is kept.
   #[cfg(target_os = "android")]

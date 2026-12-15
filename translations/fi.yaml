@@ -1,0 +1,31 @@
+# Suomenkieliset tekstit.
+
+metric:
+  uptime: "Käyntiaika"
+  cpu_temperature: "Suorittimen lämpötila"
+  free_ram: "Vapaa muisti"
+
+source:
+  local: "Paikallinen"
+  remote: "Etäkone"
+  this_machine: "Tämä kone"
+
+theme:
+  auto: "Automaattinen"
+  light: "Vaalea"
+  dark: "Tumma"
+
+menu:
+  settings: "Asetukset"
+  exit: "Poistu"
+
+settings:
+  title: "Asetukset"
+  language: "Kieli"
+  save: "Tallenna"
+  cancel: "Peruuta"
+
+login:
+  title: "Salaisen keskustelun kirjautuminen"
+  anonymous: "Yhdistä nimettömänä"
+  back: "Peruuta / Takaisin"

@@ -1,7 +1,6 @@
 [workspace]
 resolver = "3"
 members = [
-  "branding",
   "controller/android",
   "controller/common",
   "controller/desktop",
@@ -34,12 +33,11 @@ appgui = { path = "../appgui.lehrax.ch", features = [
   "platform_web",
   "ui_client",
 ] }
-branding = { path = "branding" }
 demo_monitor = { path = "controller/common" }
 serde = { version = "=1.0.230", features = ["derive"] }
 ui_client = { path = "ui/common/client" }
 
-# Who this application is, as the framework wants it (app_build). `branding` is generated from this.
+# Who this application is, as the framework wants it (app_build). `demo_monitor::branding` is generated from this.
 [workspace.metadata.appgui]
 # The id of the application, and the name of its desktop package (controller/desktop/).
 id = "demo"

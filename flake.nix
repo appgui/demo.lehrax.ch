@@ -96,7 +96,6 @@
               rust-analyzer
 
               # Tools
-              just
               gitleaks # `just secrets` scans with it
               cargo-audit # `just audit` reads the advisories with it
               jq # the recipes read names from `cargo metadata`
@@ -159,6 +158,11 @@
             export OPENSSL_DIR="${pkgs.openssl.dev}"
             export OPENSSL_LIB_DIR="${pkgs.openssl.out}/lib"
             export OPENSSL_INCLUDE_DIR="${pkgs.openssl.dev}/include"
+
+            # correct way to identify windows in WSL
+            if command -v just.exe >/dev/null 2>&1; then
+              alias just=just.exe
+            fi
           '';
         };
 

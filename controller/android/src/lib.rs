@@ -25,8 +25,8 @@ fn android_main(app: AndroidApp) {
   appgui::platform::mobile::android::run(
     app,
     Application {
-      identity: &branding::IDENTITY,
-      log_targets: branding::LOG_TARGETS,
+      identity: &demo_monitor::branding::IDENTITY,
+      log_targets: demo_monitor::branding::LOG_TARGETS,
       logic: demo_monitor::Monitor::default,
       window,
       visitor_pages: cfg!(feature = "ui_client_web").then_some(pages::VISITOR_PAGES),

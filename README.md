@@ -8,10 +8,11 @@ core, one window on the desktop and the same screens as a page in a browser.
 The demo shows the uptime of a machine, warns when memory runs low, and can be pointed at a remote
 instance instead of the local one. A browser page connects to whichever core serves it.
 
-## Requirements
+## Dev dependencies
 
-- [Nix](https://nixos.org) with flakes: the dev shell in `flake.nix` has everything the build needs.
-- The framework, checked out beside this repository at `../appgui.lehrax.ch`.
+- [Nix](https://nixos.org) package manager with flakes:
+  the dev shell in `flake.nix` has everything the build needs.
+- [Just](https://github.com/casey/just#installation) command runner.
 
 The project is developed inside its dev shell, at all times:
 
@@ -93,21 +94,15 @@ macOS and Windows are not verified. iOS is not supported.
 ## Layout
 
 The folders follow the framework's
-[application layout](../appgui.lehrax.ch/docs/application_layout.md).
+[application layout](../appgui.lehrax.ch/docs/application_layout.md). How the parts fit, where the
+readings come from and how the texts are chosen is in [docs/architecture.md](docs/architecture.md).
+An instance keeps its settings in `~/.config/demo/settings.toml` and its identity in
+`~/.config/demo/instance_id`.
 
-| Path          | What it is                                                                                                                                                                |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `controller/` | what the demo does and the programs that do it: `common/` (crate `demo_monitor`: the state the screens share and the logic that keeps it current), `desktop/`, `android/` |
-| `ui/common/`  | what is shown: `slint/` (the window and the page, in one Slint definition) and `client/` (the Rust beside it, `ui_client`)                                                |
-| `ui/web/`     | what a browser loads for the page (the wasm bundle is built into `target/`)                                                                                               |
-| `assets/`     | the icon sources and the desktop entry                                                                                                                                    |
-| `branding/`   | the identity, icons and log targets the root `Cargo.toml` states                                                                                                          |
+## Translations
 
-## Settings
-
-An instance keeps its own settings in `~/.config/demo/settings.toml` (`source` and `remote_url`)
-and its identity in `~/.config/demo/instance_id`. A phone keeps both where Android puts private
-application data instead.
+The window is in English, Finnish and Swedish, from `translations/<code>.yaml`. It follows the
+language of the system, and the settings dialog changes it.
 
 ## Licence
 

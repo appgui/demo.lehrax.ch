@@ -21,7 +21,6 @@ own_notification = ["appgui/notification", "demo_monitor/notification"]
 
 [dependencies]
 appgui = { workspace = true }
-branding = { workspace = true }
 demo_monitor = { workspace = true }
 
 # The window.

@@ -1,0 +1,31 @@
+# Svenska texter.
+
+metric:
+  uptime: "Drifttid"
+  cpu_temperature: "Processortemperatur"
+  free_ram: "Ledigt minne"
+
+source:
+  local: "Lokal"
+  remote: "Fjärrdator"
+  this_machine: "Den här datorn"
+
+theme:
+  auto: "Automatiskt"
+  light: "Ljust"
+  dark: "Mörkt"
+
+menu:
+  settings: "Inställningar"
+  exit: "Avsluta"
+
+settings:
+  title: "Inställningar"
+  language: "Språk"
+  save: "Spara"
+  cancel: "Avbryt"
+
+login:
+  title: "Inloggning till hemlig chatt"
+  anonymous: "Anslut anonymt"
+  back: "Avbryt / Tillbaka"

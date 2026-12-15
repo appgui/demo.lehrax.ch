@@ -25,7 +25,6 @@ own_notification = ["appgui/notification", "demo_monitor/notification"]
 
 [target.'cfg(target_os = "android")'.dependencies]
 appgui = { workspace = true }
-branding = { workspace = true }
 demo_monitor = { workspace = true }
 ui_client = { workspace = true }
 

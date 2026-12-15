@@ -80,7 +80,7 @@ pub fn run_with(core: demo_monitor::Core) -> Result<(), slint::PlatformError> {
 pub fn main() -> Result<(), wasm_bindgen::JsValue> {
   let to_js = |error: slint::PlatformError| wasm_bindgen::JsValue::from_str(&error.to_string());
 
-  appgui::platform::web::browser::init_log(branding::IDENTITY.id);
+  appgui::platform::web::browser::init_log(demo_monitor::branding::IDENTITY.id);
   log::info!("page started");
 
   let browser =
@@ -101,6 +101,12 @@ pub fn main() -> Result<(), wasm_bindgen::JsValue> {
 /// long as the window is shown.
 fn wire(ui: &MainWindow, host: Rc<dyn Host>) -> slint::Timer {
   let mirror = Mirror::new(ui, host);
+  mirror.start_language();
+
+  ui.on_select_language({
+    let mirror = Rc::clone(&mirror);
+    move |index| mirror.select_language(index)
+  });
 
   ui.on_set_display_mode({
     let mirror = Rc::clone(&mirror);

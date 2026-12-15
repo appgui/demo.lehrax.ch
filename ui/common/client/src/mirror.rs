@@ -10,11 +10,16 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use appgui::ui::language;
 use demo_monitor::{DemoChange, DemoRequest, DemoState};
 use slint::{ComponentHandle, SharedString, Weak};
 
 use crate::MainWindow;
 use crate::host::Host;
+
+/// The languages the window has, in the order of the list in the settings. Each has its texts in
+/// `translations/<code>.yaml`.
+pub(crate) const LANGUAGES: [&str; 3] = ["en", "fi", "sv"];
 
 pub(crate) struct Mirror {
   ui: Weak<MainWindow>,
@@ -30,6 +35,31 @@ impl Mirror {
       host,
       edits: RefCell::new(Vec::new()),
     })
+  }
+
+  /// Shows the window in the language the system asks for, if the demo has it.
+  pub(crate) fn start_language(&self) {
+    self.show_in(language::system(&LANGUAGES));
+  }
+
+  /// Shows the window in the language at `index` of the list in the settings.
+  pub(crate) fn select_language(&self, index: i32) {
+    match usize::try_from(index).ok().and_then(|index| LANGUAGES.get(index)) {
+      Some(code) => self.show_in(code),
+      None => log::warn!("the window asked for a language that does not exist: {index}"),
+    }
+  }
+
+  fn show_in(&self, code: &str) {
+    if let Err(error) = language::select(code) {
+      log::warn!("{error}");
+      return;
+    }
+    let place =
+      LANGUAGES.iter().position(|known| *known == code).and_then(|at| i32::try_from(at).ok());
+    if let (Some(ui), Some(place)) = (self.ui.upgrade(), place) {
+      ui.set_language_index(place);
+    }
   }
 
   /// Brings the window up to date: applies what arrived, then sends what the person edited.
@@ -104,4 +134,49 @@ fn show(ui: &MainWindow, state: &DemoState) {
   ui.set_theme_mode(i32::from(state.theme_mode));
   ui.set_source_mode(i32::from(state.source_mode));
   ui.set_source_url(state.source_url.as_str().into());
+}
+
+#[cfg(test)]
+mod tests {
+  use super::LANGUAGES;
+
+  #[test]
+  fn the_languages_of_the_window_are_the_translation_files() {
+    let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../translations");
+    let mut files: Vec<String> = std::fs::read_dir(&folder)
+      .expect("the translations folder")
+      .filter_map(|entry| entry.ok()?.path().file_stem()?.to_str().map(str::to_owned))
+      .collect();
+    files.sort();
+    let mut known: Vec<&str> = LANGUAGES.to_vec();
+    known.sort_unstable();
+    assert_eq!(files, known);
+  }
+}
+
+#[cfg(test)]
+mod window_tests {
+  use crate::MainWindow;
+  use i_slint_backend_testing::ElementHandle;
+
+  /// What the first list of the window says it holds, in the language selected.
+  fn first_choice_in(code: &str) -> String {
+    let ui = MainWindow::new().expect("a window");
+    // Slint takes the bundle from a window that exists.
+    appgui::ui::language::select(code).expect("a language the window has");
+    ElementHandle::find_by_element_type_name(&ui, "ComboBox")
+      .next()
+      .and_then(|list| list.accessible_value())
+      .expect("a list with a value")
+      .to_string()
+  }
+
+  #[test]
+  fn the_window_speaks_the_language_selected() {
+    i_slint_backend_testing::init_no_event_loop();
+    assert_eq!(first_choice_in("en"), "Uptime");
+    assert_eq!(first_choice_in("fi"), "Käyntiaika");
+    assert_eq!(first_choice_in("sv"), "Drifttid");
+    assert_eq!(first_choice_in("en"), "Uptime");
+  }
 }

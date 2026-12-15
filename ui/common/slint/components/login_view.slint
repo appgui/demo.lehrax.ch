@@ -13,7 +13,7 @@ export component LoginView inherits Rectangle {
         alignment: center;
 
         Text {
-            text: "Secret Chat Login";
+            text: @tr("login.title");
             font-size: 28px;
             color: root.is-dark ? #38bdf8 : #0284c7;
             horizontal-alignment: center;
@@ -27,7 +27,7 @@ export component LoginView inherits Rectangle {
         }
 
         CustomToggleButton {
-            text: "Connect Anonymously";
+            text: @tr("login.anonymous");
             is-dark: root.is-dark;
             clicked => {
                 root.connect();
@@ -47,7 +47,7 @@ export component LoginView inherits Rectangle {
                     root.cancel();
                 }
                 Text {
-                    text: "Cancel / Back";
+                    text: @tr("login.back");
                     color: root.is-dark ? #cbd5e1 : #475569;
                     horizontal-alignment: center;
                     vertical-alignment: center;

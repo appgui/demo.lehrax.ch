@@ -1,43 +1,7 @@
 {
-  "show_edit_predictions": false,
-  "show_completions_on_input": false,
-  "show_completion_documentation": false,
-  "autosave": "on_focus_change",
   "auto_install_extensions": {
-    "dprint": true,
-    "java": true,
     "just": true,
-    "toml": true,
-    "slint": true,
-  },
-  "formatter": {
-    "external": {
-      "command": "dprint",
-      "arguments": ["fmt", "--stdin", "{buffer_path}"],
-    },
-  },
-  "format_on_save": "on",
-  "hard_tabs": false,
-  "middle_click_paste": false,
-  "preferred_line_length": 100,
-  "scroll_beyond_last_line": "off",
-  "soft_wrap": "bounded",
-  "tabs": {
-    "git_status": true,
-  },
-  "tab_size": 2,
-  "telemetry": {
-    "diagnostics": false,
-    "metrics": false,
-  },
-  "use_autoclose": false,
-  "use_auto_surround": false,
-  "rust-analyzer": {
-    "cargo": {
-      "extraEnv": {
-        "SLINT_INCLUDE_GENERATED": "."
-      }
-    }
+    "nix": true
   },
   "lsp": {
     "nil": {

@@ -10,15 +10,15 @@ mod pages {
 
 #[cfg(all(unix, feature = "ui_client_native"))]
 const VISITOR_WINDOW: Option<RunWindow> =
-  Some(|socket| ui_client::run_attached(socket, branding::IDENTITY.id));
+  Some(|socket| ui_client::run_attached(socket, demo_monitor::branding::IDENTITY.id));
 #[cfg(not(all(unix, feature = "ui_client_native")))]
 const VISITOR_WINDOW: Option<RunWindow> = None;
 
 fn main() {
   appgui::platform::desktop::run(Application {
-    identity: &branding::IDENTITY,
-    icons: branding::ICONS,
-    log_targets: branding::LOG_TARGETS,
+    identity: &demo_monitor::branding::IDENTITY,
+    icons: demo_monitor::branding::ICONS,
+    log_targets: demo_monitor::branding::LOG_TARGETS,
     logic: demo_monitor::Monitor::default(),
     visitor_window: VISITOR_WINDOW,
     admin_window: None,

@@ -1,0 +1,32 @@
+# English texts, the source the other languages are checked against. Use in .slint files:
+# @tr("section.key"). `{0}` is where an argument goes.
+
+metric:
+  uptime: "Uptime"
+  cpu_temperature: "CPU Temperature"
+  free_ram: "Free RAM"
+
+source:
+  local: "Local"
+  remote: "Remote"
+  this_machine: "This machine"
+
+theme:
+  auto: "Auto"
+  light: "Light"
+  dark: "Dark"
+
+menu:
+  settings: "Settings"
+  exit: "Exit"
+
+settings:
+  title: "Settings"
+  language: "Language"
+  save: "Save"
+  cancel: "Cancel"
+
+login:
+  title: "Secret Chat Login"
+  anonymous: "Connect Anonymously"
+  back: "Cancel / Back"

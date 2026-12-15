@@ -6,7 +6,7 @@ use appgui::core::{Answer, Logic, WeakCore};
 use appgui::protocol::{ErrorCode, ProtocolError};
 
 #[cfg(feature = "notification")]
-use branding::{ICONS, IDENTITY};
+use crate::branding::{ICONS, IDENTITY};
 
 use crate::app::Demo;
 use crate::app::{DemoReply, DemoRequest};

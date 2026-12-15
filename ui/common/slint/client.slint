@@ -28,6 +28,8 @@ export component MainWindow inherits Window {
   in-out property <int> source-mode: 0;
   // The address of that other machine.
   in-out property <string> source-url: "";
+  // The language the window is shown in: its place in the list of the settings.
+  in-out property <int> language-index: 0;
   // Set by the Rust side, which is the only one that knows what the window did.
   in-out property <bool> is-fullscreen: false;
   // A phone draws under its own bars unless it is told where they are. Nothing fills these in yet:
@@ -47,6 +49,7 @@ export component MainWindow inherits Window {
   callback quit();
   callback connect-anonymous(string);
   callback save-data-source(int, string);
+  callback select-language(int);
 
   property <int> pending-source-mode: 0;
   property <string> pending-source-url: "";
@@ -87,7 +90,7 @@ export component MainWindow inherits Window {
           }
 
           Text {
-            text: root.source-mode == 0 ? "Local" : "Remote";
+            text: root.source-mode == 0 ? @tr("source.local") : @tr("source.remote");
             font-size: 18px;
             color: root.text-secondary;
             horizontal-alignment: center;
@@ -95,7 +98,7 @@ export component MainWindow inherits Window {
         }
 
         ComboBox {
-          model: ["Uptime", "CPU Temperature", "Free RAM"];
+          model: [@tr("metric.uptime"), @tr("metric.cpu_temperature"), @tr("metric.free_ram")];
           current-index: root.display-mode;
           selected(value) => {
             root.set-display-mode(self.current-index);
@@ -196,7 +199,7 @@ export component MainWindow inherits Window {
             root.set-theme-mode(0);
           }
           Text {
-            text: "Auto";
+            text: @tr("theme.auto");
             color: root.text-primary;
             x: 12px;
             vertical-alignment: center;
@@ -210,7 +213,7 @@ export component MainWindow inherits Window {
             root.set-theme-mode(1);
           }
           Text {
-            text: "Light";
+            text: @tr("theme.light");
             color: root.text-primary;
             x: 12px;
             vertical-alignment: center;
@@ -224,7 +227,7 @@ export component MainWindow inherits Window {
             root.set-theme-mode(2);
           }
           Text {
-            text: "Dark";
+            text: @tr("theme.dark");
             color: root.text-primary;
             x: 12px;
             vertical-alignment: center;
@@ -255,7 +258,7 @@ export component MainWindow inherits Window {
             background: settings-item.has-hover ? root.hover-bg : transparent;
             border-radius: 4px;
             Text {
-              text: "Settings";
+              text: @tr("menu.settings");
               color: root.text-primary;
               x: 12px;
               vertical-alignment: center;
@@ -273,7 +276,7 @@ export component MainWindow inherits Window {
             background: exit-item.has-hover ? root.hover-bg : transparent;
             border-radius: 4px;
             Text {
-              text: "Exit";
+              text: @tr("menu.exit");
               color: root.text-primary;
               x: 12px;
               vertical-alignment: center;
@@ -312,7 +315,7 @@ export component MainWindow inherits Window {
             spacing: 12px;
 
             Text {
-              text: "Settings";
+              text: @tr("settings.title");
               color: root.text-primary;
               font-size: 14px;
               font-weight: 700;
@@ -320,7 +323,7 @@ export component MainWindow inherits Window {
             }
 
             ComboBox {
-              model: ["Local", "Remote"];
+              model: [@tr("source.local"), @tr("source.remote")];
               current-index: root.pending-source-mode;
               selected(value) => {
                 root.pending-source-mode = self.current-index;
@@ -335,7 +338,7 @@ export component MainWindow inherits Window {
               background: root.bg-secondary;
               Text {
                 x: 8px;
-                text: "This machine";
+                text: @tr("source.this_machine");
                 color: root.text-secondary;
                 vertical-alignment: center;
               }
@@ -348,6 +351,20 @@ export component MainWindow inherits Window {
               placeholder-text: "https://...";
               edited(t) => {
                 root.pending-source-url = t;
+              }
+            }
+
+            Text {
+              text: @tr("settings.language");
+              color: root.text-secondary;
+            }
+
+            // The names are in their own language, so that they are found whichever one is shown.
+            ComboBox {
+              model: ["English", "Suomi", "Svenska"];
+              current-index: root.language-index;
+              selected(value) => {
+                root.select-language(self.current-index);
               }
             }
 
@@ -365,7 +382,7 @@ export component MainWindow inherits Window {
                   border-radius: 4px;
                   background: root.text-accent;
                   Text {
-                    text: "Save";
+                    text: @tr("settings.save");
                     color: white;
                     horizontal-alignment: center;
                     vertical-alignment: center;
@@ -382,7 +399,7 @@ export component MainWindow inherits Window {
                   border-radius: 4px;
                   background: root.bg-secondary;
                   Text {
-                    text: "Cancel";
+                    text: @tr("settings.cancel");
                     color: root.text-primary;
                     horizontal-alignment: center;
                     vertical-alignment: center;

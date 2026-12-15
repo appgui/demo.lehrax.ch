@@ -14,8 +14,7 @@ workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-appgui = { workspace = true }
-branding = { workspace = true }
+appgui = { workspace = true, features = ["ui_language"] }
 demo_monitor = { workspace = true }
 log = "=0.4.35"
 

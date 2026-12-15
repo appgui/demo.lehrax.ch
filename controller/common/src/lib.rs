@@ -7,6 +7,12 @@
 pub mod app;
 pub mod state;
 
+/// `IDENTITY`, `ICONS` and `LOG_TARGETS`, as the root `Cargo.toml` states them. Every crate of the
+/// application reaches them here, so there is one place that generates them.
+pub mod branding {
+  include!(concat!(env!("OUT_DIR"), "/branding.rs"));
+}
+
 #[cfg(not(target_family = "wasm"))]
 pub mod local;
 #[cfg(not(target_family = "wasm"))]
