@@ -5,6 +5,9 @@ edition.workspace = true
 publish = false
 description = "The demo: the state its screens share and the logic that fills it"
 
+[lints]
+workspace = true
+
 [features]
 # Tells the person about the machine (low memory). Without it the demo only logs the same words.
 notification = ["appgui/notification"]

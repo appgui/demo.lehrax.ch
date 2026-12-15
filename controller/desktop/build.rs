@@ -7,7 +7,8 @@ fn main() {
   // The web UI. Its icons and wasm bundle are made by the `just` build recipes.
   app_build::pages(&[Pages {
     table: "VISITOR_PAGES",
-    folder: enabled("UI_CLIENT_WEB").then_some("../web/client"),
+    folder: enabled("UI_CLIENT_WEB").then_some("../../ui/web/client"),
+    bundle: enabled("UI_CLIENT_WEB").then_some("../../target/web_pkg/client"),
   }]);
 
   app_build::desktop_binary(&Desktop {

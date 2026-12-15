@@ -13,6 +13,3 @@ own_notification	tray icon and notifications"
 
 default_native_features := "ui_client_native own_notification"
 default_android_features := "own_notification ui_client_web"
-
-# The framework is checked out beside this repository.
-import "../appgui.lehrax.ch/Just_parts/app.just"

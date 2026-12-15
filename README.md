@@ -82,11 +82,11 @@ a short password typed into ordinary source.
 
 ## Platforms
 
-| Platform | Folder                  | State                          |
-| -------- | ----------------------- | ------------------------------ |
-| Linux    | `platforms/desktop/`    | the main target                |
-| Android  | `platforms/android/`    | arm64                          |
-| Browser  | `platforms/web/client/` | the page a running demo serves |
+| Platform | Folder                | State                          |
+| -------- | --------------------- | ------------------------------ |
+| Linux    | `controller/desktop/` | the main target                |
+| Android  | `controller/android/` | arm64                          |
+| Browser  | `ui/web/client/`      | the page a running demo serves |
 
 macOS and Windows are not verified. iOS is not supported.
 
@@ -95,14 +95,13 @@ macOS and Windows are not verified. iOS is not supported.
 The folders follow the framework's
 [application layout](../appgui.lehrax.ch/docs/application_layout.md).
 
-| Path            | What it is                                                       |
-| --------------- | ---------------------------------------------------------------- |
-| `demo_monitor/` | the state the screens share and the logic that keeps it current  |
-| `ui/slint/`     | the window and the page, in one Slint definition                 |
-| `ui/client/`    | the Rust beside that Slint (`ui_client`)                         |
-| `platforms/`    | what is particular to one platform, one folder each              |
-| `assets/`       | the icon sources and the desktop entry                           |
-| `branding/`     | the identity, icons and log targets the root `Cargo.toml` states |
+| Path          | What it is                                                                                                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `controller/` | what the demo does and the programs that do it: `common/` (crate `demo_monitor`: the state the screens share and the logic that keeps it current), `desktop/`, `android/` |
+| `ui/common/`  | what is shown: `slint/` (the window and the page, in one Slint definition) and `client/` (the Rust beside it, `ui_client`)                                                |
+| `ui/web/`     | what a browser loads for the page (the wasm bundle is built into `target/`)                                                                                               |
+| `assets/`     | the icon sources and the desktop entry                                                                                                                                    |
+| `branding/`   | the identity, icons and log targets the root `Cargo.toml` states                                                                                                          |
 
 ## Settings
 

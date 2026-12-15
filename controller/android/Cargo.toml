@@ -7,6 +7,9 @@ description = "The Android package of the demo"
 
 # Everything is compiled for Android only; on other targets this is an empty library, so that
 # `cargo test --workspace` still works on a desktop.
+[lints]
+workspace = true
+
 [lib]
 crate-type = ["cdylib"]
 

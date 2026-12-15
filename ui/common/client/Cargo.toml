@@ -7,6 +7,9 @@ description = "The window of the desktop and the page of the browser"
 
 # A library a browser loads and a phone's process links; the desktop links it too, in one process
 # with the core.
+[lints]
+workspace = true
+
 [lib]
 crate-type = ["cdylib", "rlib"]
 

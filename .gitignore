@@ -1,6 +1,4 @@
 target
-# The browser bundle
-/platforms/web/client/pkg/
 # A matching wasm-bindgen-cli installed by the recipes when the one on the PATH is too old.
 .tools
 # Secrets never belong here. `just secrets` fails if one of these rules goes: add to them, never take
@@ -24,19 +22,19 @@ target
 
 # Icons: the SVGs in assets/ are the source of truth. Everything below is made from them by
 # `just icons_make` (the build recipes do it when needed). What is written by hand is committed:
-# platforms/web/client/manifest.webmanifest, assets/demo.desktop,
-# platforms/android/res/mipmap-anydpi and
-# platforms/android/res/values.
+# ui/web/client/manifest.webmanifest, assets/demo.desktop,
+# controller/android/res/mipmap-anydpi and
+# controller/android/res/values.
 /assets/*.png
 /assets/*.ico
 /assets/linux/hicolor/
-/platforms/web/client/icon.svg
-/platforms/web/client/icon_*.png
-/platforms/web/client/apple_touch_icon.png
-/platforms/web/client/favicon.ico
-/platforms/android/res/mipmap-mdpi/
-/platforms/android/res/mipmap-hdpi/
-/platforms/android/res/mipmap-xhdpi/
-/platforms/android/res/mipmap-xxhdpi/
-/platforms/android/res/mipmap-xxxhdpi/
-/platforms/android/res/drawable-*/
+/ui/web/client/icon.svg
+/ui/web/client/icon_*.png
+/ui/web/client/apple_touch_icon.png
+/ui/web/client/favicon.ico
+/controller/android/res/mipmap-mdpi/
+/controller/android/res/mipmap-hdpi/
+/controller/android/res/mipmap-xhdpi/
+/controller/android/res/mipmap-xxhdpi/
+/controller/android/res/mipmap-xxxhdpi/
+/controller/android/res/drawable-*/

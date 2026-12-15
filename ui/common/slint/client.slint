@@ -11,7 +11,7 @@ import { LoginView } from "components/login_view.slint";
 // other screen needs to know: what is half-typed in the settings, and which popups are open.
 export component MainWindow inherits Window {
   title: "demo";
-  icon: @image-url("../../assets/icon_window.png");
+  icon: @image-url("../../../assets/icon_window.png");
   background: root.bg-primary;
   preferred-width: 500px;
   preferred-height: 500px;
@@ -151,7 +151,7 @@ export component MainWindow inherits Window {
               background: menu-button.has-hover ? root.hover-bg : transparent;
               border-radius: 4px;
               Image {
-                source: @image-url("../../assets/icon_mono.svg");
+                source: @image-url("../../../assets/icon_mono.svg");
                 width: 24px;
                 height: 24px;
                 colorize: root.text-secondary;

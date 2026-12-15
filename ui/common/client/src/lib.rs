@@ -22,7 +22,13 @@ use host::Host;
 use mirror::Mirror;
 use slint::ComponentHandle;
 
-slint::include_modules!();
+/// The code Slint generates is not ours to restructure, so the size lints skip it.
+mod generated {
+  #![allow(clippy::cognitive_complexity, clippy::too_many_lines, clippy::excessive_nesting)]
+
+  slint::include_modules!();
+}
+pub use generated::*;
 
 /// How often the window looks at what the demo has said, and sends what the person edited.
 const TICK: Duration = Duration::from_millis(20);

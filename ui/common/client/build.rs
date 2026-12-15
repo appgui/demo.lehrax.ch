@@ -1,6 +1,6 @@
 fn main() {
   // What a rebuild must notice: the UI itself, the messages it speaks and the window icon.
-  for path in ["src", "../slint", "../../Cargo.lock", "../../assets/icon_window.png"] {
+  for path in ["src", "../slint", "../../../Cargo.lock", "../../../assets/icon_window.png"] {
     println!("cargo:rerun-if-changed={path}");
   }
   app_build::build_date();

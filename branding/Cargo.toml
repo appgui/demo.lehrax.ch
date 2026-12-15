@@ -5,6 +5,9 @@ edition.workspace = true
 publish = false
 description = "Generated from [package.metadata.appgui] of the root Cargo.toml"
 
+[lints]
+workspace = true
+
 [dependencies]
 appgui = { workspace = true }
 

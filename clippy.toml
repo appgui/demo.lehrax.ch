@@ -1,0 +1,5 @@
+# What `workspace.lints.clippy` in Cargo.toml measures against. Every project built on appgui has the
+# same three numbers; `just lint` checks that it does (and `-D warnings` makes a breach a failure).
+cognitive-complexity-threshold = 15
+too-many-lines-threshold = 80
+excessive-nesting-threshold = 4

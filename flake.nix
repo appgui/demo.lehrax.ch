@@ -54,7 +54,7 @@
           };
         };
 
-        # Versions as in the framework's Just_parts/android_sdk.just; the platform is the target_sdk_version of platforms/android.
+        # Versions as in the framework's Just_parts/android_sdk.just; the platform is the target_sdk_version of controller/android.
         androidSdk =
           (androidPkgs.androidenv.composeAndroidPackages {
             platformVersions = [ "35" ];

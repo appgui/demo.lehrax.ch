@@ -2,18 +2,25 @@
 resolver = "3"
 members = [
   "branding",
-  "demo_monitor",
-  "platforms/android",
-  "platforms/desktop",
-  "ui/client",
+  "controller/android",
+  "controller/common",
+  "controller/desktop",
+  "ui/common/client",
 ]
 # What a bare `cargo run` or `cargo build` means.
-default-members = ["platforms/desktop"]
+default-members = ["controller/desktop"]
 
 [workspace.package]
 version = "1.1.0"
 edition = "2024"
 description = "A monitoring demo built on the appgui framework"
+
+# Where a function grows too long, too winding or too deep, clippy says so. The numbers are in
+# clippy.toml. Every member opts in with `[lints] workspace = true`.
+[workspace.lints.clippy]
+cognitive_complexity = "warn"
+too_many_lines = "warn"
+excessive_nesting = "warn"
 
 # The framework, checked out beside this repository.
 [workspace.dependencies]
@@ -28,13 +35,13 @@ appgui = { path = "../appgui.lehrax.ch", features = [
   "ui_client",
 ] }
 branding = { path = "branding" }
-demo_monitor = { path = "demo_monitor" }
+demo_monitor = { path = "controller/common" }
 serde = { version = "=1.0.230", features = ["derive"] }
-ui_client = { path = "ui/client" }
+ui_client = { path = "ui/common/client" }
 
 # Who this application is, as the framework wants it (app_build). `branding` is generated from this.
 [workspace.metadata.appgui]
-# The id of the application, and the name of its desktop package (platforms/desktop/).
+# The id of the application, and the name of its desktop package (controller/desktop/).
 id = "demo"
 title = "demo"
 # The colour of the plate in assets/icon.svg, behind icons that may not be transparent.

@@ -8,6 +8,7 @@ fn main() {
 
   app_build::pages(&[Pages {
     table: "VISITOR_PAGES",
-    folder: (android && enabled("UI_CLIENT_WEB")).then_some("../web/client"),
+    folder: (android && enabled("UI_CLIENT_WEB")).then_some("../../ui/web/client"),
+    bundle: (android && enabled("UI_CLIENT_WEB")).then_some("../../target/web_pkg/client"),
   }]);
 }
