@@ -162,7 +162,10 @@
             # correct way to identify windows in WSL
             if command -v just.exe >/dev/null 2>&1; then
               alias just=just.exe
+              export IS_WSL_ENV='1'
             fi
+
+            export PS1='\[\e[94;40m\]\w \$ \[\e[0m\]'
           '';
         };
 
