@@ -159,7 +159,6 @@
             export OPENSSL_LIB_DIR="${pkgs.openssl.out}/lib"
             export OPENSSL_INCLUDE_DIR="${pkgs.openssl.dev}/include"
 
-            # correct way to identify windows in WSL
             if command -v just.exe >/dev/null 2>&1; then
               alias just=just.exe
               export IS_WSL_ENV='1'

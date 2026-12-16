@@ -17,7 +17,7 @@ instance instead of the local one. A browser page connects to whichever core ser
 The project is developed inside its dev shell, at all times:
 
 ```sh
-nix develop
+just sh # nix develop
 ```
 
 ## Running
