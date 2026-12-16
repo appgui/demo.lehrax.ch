@@ -8,10 +8,10 @@ mod pages {
   include!(concat!(env!("OUT_DIR"), "/pages.rs"));
 }
 
-#[cfg(all(unix, feature = "ui_client_native"))]
+#[cfg(all(any(unix, windows), feature = "ui_client_native"))]
 const VISITOR_WINDOW: Option<RunWindow> =
   Some(|socket| ui_client::run_attached(socket, demo_monitor::branding::IDENTITY.id));
-#[cfg(not(all(unix, feature = "ui_client_native")))]
+#[cfg(not(all(any(unix, windows), feature = "ui_client_native")))]
 const VISITOR_WINDOW: Option<RunWindow> = None;
 
 fn main() {

@@ -37,11 +37,12 @@ network, and there is no login.
 ## Building
 
 ```sh
-just build native ui_client_native # target/debug/demo
-just release                       # target/release/demo
-just release web                   # the page as static files
-just release android               # a signed APK
-just install_desktop               # the release binary, the icon, the menu entry
+just build native ui_client_native    # target/debug/demo
+just release                          # target/release/demo
+just release web                      # the page as static files
+just release android                  # a signed APK
+just release windows ui_client_native # target/x86_64-pc-windows-gnu/release/demo.exe
+just install_desktop                  # the release binary, the icon, the menu entry
 ```
 
 `just release web` writes `target/web_bundle`, a set of files for a CDN or any file server. Such a
@@ -83,13 +84,28 @@ a short password typed into ordinary source.
 
 ## Platforms
 
-| Platform | Folder                | State                          |
-| -------- | --------------------- | ------------------------------ |
-| Linux    | `controller/desktop/` | the main target                |
-| Android  | `controller/android/` | arm64                          |
-| Browser  | `ui/web/client/`      | the page a running demo serves |
+| Platform | Folder                | State                                     |
+| -------- | --------------------- | ----------------------------------------- |
+| Linux    | `controller/desktop/` | the main target                           |
+| Android  | `controller/android/` | arm64                                     |
+| Browser  | `ui/web/client/`      | the page a running demo serves            |
+| Windows  | `controller/desktop/` | x86_64, built from Linux; the window runs |
 
-macOS and Windows are not verified. iOS is not supported.
+macOS is not verified. iOS is not supported.
+
+### Windows
+
+`just release windows ui_client_native` builds `demo.exe` for `x86_64-pc-windows-gnu` with the MinGW
+compiler of the dev shell: nothing is installed on Windows to build it, and it cannot be started
+from the machine that built it. Copy it to Windows, or start it in WSL, where a Windows program
+runs as it does anywhere. The window talks to its core over a port of the loopback address, which
+only this machine can reach: the core writes the port and a random token, new at every start, to
+`%APPDATA%\demo\run\core.sock` in the profile of the user, and a connection that does not present
+the token is refused.
+
+The window opens, shows the uptime and joins a running instance if there is one. Not verified:
+the tray icon and the memory warning, and the web page (`ui_client_web`) on Windows. The program
+still has a console window, because the release build is not yet marked as a Windows application.
 
 ## Layout
 

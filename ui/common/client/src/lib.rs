@@ -1,14 +1,14 @@
 //! The window of the demo. On a desktop, `run_attached`: a window of a running demo, in a process
-//! of its own, talking to it over a local socket. On a phone, `run_with`: the core of the same
+//! of its own, talking to it over a local socket (on Windows, a loopback port). On a phone, `run_with`: the core of the same
 //! process. In a browser, `main`, which the page starts.
 //!
 //! All three show the same [`MainWindow`] and go through the same [`Host`], so what a person can
 //! do is the same wherever the demo runs.
 
 // A window behind a connection: a browser tab, or a desktop window of a running demo.
-#[cfg(any(target_family = "wasm", all(unix, not(target_os = "android"))))]
+#[cfg(any(target_family = "wasm", all(any(unix, windows), not(target_os = "android"))))]
 mod client;
-#[cfg(any(target_family = "wasm", all(unix, not(target_os = "android"))))]
+#[cfg(any(target_family = "wasm", all(any(unix, windows), not(target_os = "android"))))]
 mod connected;
 mod host;
 mod mirror;
@@ -33,14 +33,14 @@ pub use generated::*;
 /// How often the window looks at what the demo has said, and sends what the person edited.
 const TICK: Duration = Duration::from_millis(20);
 /// How long a new window waits for the demo to welcome it.
-#[cfg(all(unix, not(target_os = "android")))]
+#[cfg(all(any(unix, windows), not(target_os = "android")))]
 const WELCOME_WITHIN: Duration = Duration::from_secs(5);
 
 /// Shows a window of the demo that listens on `socket`, and blocks until it is closed or the demo
 /// is gone. `app_id` is the name a desktop knows the app by (its desktop file without
 /// `.desktop`), which makes the window show the installed icon and group with the app's
 /// notifications.
-#[cfg(all(unix, not(target_os = "android")))]
+#[cfg(all(any(unix, windows), not(target_os = "android")))]
 pub fn run_attached(socket: &std::path::Path, app_id: &str) -> Result<(), String> {
   use appgui::platform::desktop::local_socket::{Attached, link::Kind};
 

@@ -266,6 +266,7 @@ dependencies = [
  "android_logger",
  "appgui_build",
  "dirs",
+ "getrandom 0.4.4",
  "httparse",
  "image",
  "jiff",

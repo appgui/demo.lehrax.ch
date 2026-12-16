@@ -83,6 +83,10 @@
             doCheck = false;
           };
 
+        # Windows is built from here, for the GNU target: nothing is installed on Windows for it. The C
+        # compiler of that target, and the thread library its standard library links to.
+        mingw = pkgs.pkgsCross.mingw-msvcrt-x86_64;
+
       in
       {
         devShells.default = pkgs.mkShell {
@@ -122,6 +126,9 @@
               # Android
               androidPkgs.jdk17
               cargoApk2
+
+              # Windows (x86_64-pc-windows-gnu): `x86_64-w64-mingw32-gcc` and its `windres`
+              mingw.stdenv.cc
             ]
             ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux linuxGraphicsLibs
             ++ pkgs.lib.optionals hasAndroidSdk [
@@ -134,6 +141,12 @@
           env = {
             ANDROID_JAVA_HOME = androidPkgs.jdk17.home;
             JAVA_HOME = androidPkgs.jdk17.home;
+
+            # Cargo and the `cc` crate use the cross compiler for the Windows target only.
+            CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER = "x86_64-w64-mingw32-gcc";
+            CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS = "-L native=${mingw.windows.pthreads}/lib";
+            CC_x86_64_pc_windows_gnu = "x86_64-w64-mingw32-gcc";
+            AR_x86_64_pc_windows_gnu = "x86_64-w64-mingw32-ar";
           }
           // pkgs.lib.optionalAttrs hasAndroidSdk {
             ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
