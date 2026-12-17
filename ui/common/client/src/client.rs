@@ -117,6 +117,13 @@ impl VisitorClient {
       | Reply::Device(_)
       | Reply::Config {
         ..
+      }
+      // Logging in is not part of the demo: these answer requests it never makes.
+      | Reply::Access(_)
+      | Reply::Challenge(_)
+      | Reply::Session(_)
+      | Reply::Sessions {
+        ..
       } => {}
     }
   }

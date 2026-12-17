@@ -10,7 +10,7 @@ members = [
 default-members = ["controller/desktop"]
 
 [workspace.package]
-version = "1.1.0"
+version = "20261217.1.1"
 edition = "2024"
 description = "A monitoring demo built on the appgui framework"
 
@@ -21,18 +21,19 @@ cognitive_complexity = "warn"
 too_many_lines = "warn"
 excessive_nesting = "warn"
 
-# The framework, checked out beside this repository.
+# The framework: its branch on GitLab, or the checkout beside this repository through
+# `--config .cargo/config.local_appgui.toml`.
 [workspace.dependencies]
 # Every member shares the core, the desktop, phone and web platforms and the UI modules of the
 # framework; each adds the features of its own on top.
-appgui = { path = "../appgui.lehrax.ch", features = [
+appgui = { git = "https://gitlab.com/appgui/appgui.lehrax.ch.git", branch = "wip", features = [
   "core",
   "platform_desktop",
   "platform_mobile",
   "platform_web",
   "ui_client",
 ] }
-appgui_build = { path = "../appgui.lehrax.ch/build_support" }
+appgui_build = { git = "https://gitlab.com/appgui/appgui.lehrax.ch.git", branch = "wip" }
 demo_monitor = { path = "controller/common" }
 serde = { version = "=1.0.230", features = ["derive"] }
 ui_client = { path = "ui/common/client" }
