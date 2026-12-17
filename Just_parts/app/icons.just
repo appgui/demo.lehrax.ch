@@ -98,10 +98,10 @@ icons_make:
   echo "Icons rendered from assets/*.svg."
 
 # Makes the icons if they are missing or older than their SVGs or this file; otherwise says nothing.
-# The build recipes depend on this, so a fresh clone builds without a separate step.
 [script]
 _icons:
   #!/usr/bin/env sh
+  # The build recipes depend on this, so a fresh clone builds without a separate step.
   newest=assets/icon.ico
   fresh=1
   for ui in $('{{just_executable}}' _web_uis); do

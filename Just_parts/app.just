@@ -85,12 +85,12 @@ help:
   done
   printf '\nThe usual ones: %s (native), %s (android).\n' '{{default_native_features}}' '{{default_android_features}}'
 
-# Sorts the words into target, capabilities and profile, and hands over to the target's recipe. The
-# options after `--` are passed on untouched.
+# Sorts the words into target, capabilities and profile, and hands over to the target's recipe.
 [no-exit-message]
 [script]
 _app $verb *args:
   #!/usr/bin/env sh
+  # The options after `--` are passed on untouched.
   # Capability lists are split on purpose; nothing in them is a file name pattern.
   set -euf
   die() { printf 'just: %s\n' "$*" >&2; exit 1; }
@@ -215,11 +215,12 @@ _app $verb *args:
 _capability_names:
   printf '%s\n' "{{capabilities}}" | cut -f1
 
-# The capabilities offered for a target, as `name<TAB>what it is`. On a phone the windows of the
-# desktop are not there, and keeping the host awake and the tray belong to the app already.
+# The capabilities offered for a target, as `name<TAB>what it is`.
 [script]
 _offered $target:
   #!/usr/bin/env sh
+  # On a phone the windows of the desktop are not there, and keeping the host awake and the tray
+  # belong to the app already.
   while IFS="$(printf '\t')" read -r name description; do
     [ -n "$name" ] || continue
     if [ "$target" = android ]; then
@@ -273,11 +274,11 @@ test: _icons
   fi
   cargo test --workspace --features "$web"
 
-# clippy for what the application has, with every capability at once: what `just lint` runs. A
-# platform without a folder of its own is not linted, and needs none of its tools.
+# Clippy for what the application has, with every capability at once: what `just lint` runs.
 [script]
 _clippy: _icons _identity
   #!/usr/bin/env sh
+  # A platform without a folder of its own is not linted, and needs none of its tools.
   # This machine: every crate, with the capabilities of the desktop program where there is one.
   set --
   if [ -d {{desktop_dir}} ]; then

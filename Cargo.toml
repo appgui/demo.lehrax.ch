@@ -26,14 +26,14 @@ excessive_nesting = "warn"
 [workspace.dependencies]
 # Every member shares the core, the desktop, phone and web platforms and the UI modules of the
 # framework; each adds the features of its own on top.
-appgui = { git = "https://gitlab.com/appgui/appgui.lehrax.ch.git", branch = "wip", features = [
+appgui = { git = "https://gitlab.com/appgui/appgui.lehrax.ch.git", tag = "v20261217.1.1", features = [
   "core",
   "platform_desktop",
   "platform_mobile",
   "platform_web",
   "ui_client",
 ] }
-appgui_build = { git = "https://gitlab.com/appgui/appgui.lehrax.ch.git", branch = "wip" }
+appgui_build = { git = "https://gitlab.com/appgui/appgui.lehrax.ch.git", tag = "v20261217.1.1" }
 demo_monitor = { path = "controller/common" }
 serde = { version = "=1.0.230", features = ["derive"] }
 ui_client = { path = "ui/common/client" }

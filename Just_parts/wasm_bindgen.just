@@ -4,11 +4,12 @@
 
 wasm_target := "wasm32-unknown-unknown"
 
-# Prints the path of a wasm-bindgen CLI that matches the version in Cargo.lock. Takes the one on PATH
-# (the nix shell has it), else installs one into .tools (git-ignored). Chatter goes to stderr.
+# Prints the path of a wasm-bindgen CLI that matches the version in Cargo.lock.
 [script]
 _web_tools:
   #!/usr/bin/env sh
+  # Takes the one on PATH (the nix shell has it), else installs one into .tools (git-ignored).
+  # Chatter goes to stderr.
   cargo fetch --locked --target {{wasm_target}} >&2
   version=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | sed -n 's/^version = "\(.*\)"$/\1/p')
   for tool in "$(command -v wasm-bindgen || true)" .tools/bin/wasm-bindgen; do

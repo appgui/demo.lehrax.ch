@@ -26,14 +26,15 @@ _web_pkgs $features:
     case " $features " in *" ui_${ui}_web "*) just _web_pkg "$ui" ;; esac
   done
 
-# The visitor UI as plain static files in target/web_bundle, for a CDN or any file server (no app
-# needed to host it). The page only shows the UI: it connects to a running core that is named in
-# the address, e.g. https://cdn.example/?server=192.168.1.20:8080 (the page's own host if none).
-# Browsers allow ws:// only from http:// pages, so a https page needs an instance behind wss://. The
-# core also refuses pages it did not serve itself (platform_web, `origin_allowed`).
+# The visitor UI as plain static files in target/web_bundle, for a CDN or any file server.
 [script]
 _web $verb: _icons
   #!/usr/bin/env sh
+  # No app is needed to host it. The page only shows the UI: it connects to a running core that is
+  # named in the address, e.g. https://cdn.example/?server=192.168.1.20:8080 (the page's own host
+  # if none). Browsers allow ws:// only from http:// pages, so a https page needs an instance
+  # behind wss://. The core also refuses pages it did not serve itself (platform_web,
+  # `origin_allowed`).
   page={{pages_dir}}/client
   [ -f "$page/index.html" ] || { echo "just: there is no visitor page ($page/index.html)" >&2; exit 1; }
   case "$verb" in

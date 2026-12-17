@@ -21,11 +21,13 @@ lint: secrets _lint_policy
   cargo fmt --all -- --check
   '{{just_executable}}' _clippy
 
-# What every project built on appgui measures its code against: the numbers in clippy.toml, the
-# three lints in [workspace.lints.clippy], and every package opting in. `-D warnings` in `_clippy`
-# turns a breach into a failure; this fails when the measuring itself has been loosened or left out.
+# Fails when the lint policy has been loosened or left out.
 _lint_policy:
   #!/usr/bin/env sh
+  # The policy is what every project built on appgui measures its code against: the numbers in
+  # clippy.toml, the three lints in [workspace.lints.clippy], and every package opting in. `-D
+  # warnings` in `_clippy` turns a breach into a failure; this fails when the measuring itself has
+  # been loosened or left out.
   bad=0
   complain() { echo "lint policy: $1" >&2; bad=1; }
 

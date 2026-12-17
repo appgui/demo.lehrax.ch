@@ -14,11 +14,11 @@ _appgui $key:
     | jq -er --arg key "$key" '.metadata.appgui[$key] // empty' \
     || { echo "just: set $key in [workspace.metadata.appgui] of Cargo.toml" >&2; exit 1; }
 
-# The UIs with a web page, one a line: the folders of ui/web/ that hold an index.html, the
-# visitor UI (`client`) first.
+# The UIs with a web page, one a line, the visitor UI (`client`) first.
 [script]
 _web_uis:
   #!/usr/bin/env sh
+  # A UI has a page when its folder in ui/web/ holds an index.html.
   for dir in {{pages_dir}}/*/; do
     [ -d "$dir" ] || continue
     [ -f "${dir}index.html" ] || echo "just: warning: ${dir} has no index.html, so it is not a page and is skipped" >&2
@@ -37,12 +37,12 @@ _web_capabilities:
   #!/usr/bin/env sh
   for ui in $('{{just_executable}}' _web_uis); do echo "ui_${ui}_web"; done
 
-# The hand-written files that say the application's name again must agree with Cargo.toml: the
-# desktop entry (assets/<id>.desktop: Exec, Icon, StartupWMClass are the id) and the web manifests
-# of the pages (`name` is the title). Fails with every disagreement it finds; run by `just lint`.
+# Fails with every disagreement between Cargo.toml and the files that repeat the application's name; run by `just lint`.
 [script]
 _identity:
   #!/usr/bin/env sh
+  # Those files are the desktop entry (assets/<id>.desktop: Exec, Icon, StartupWMClass are the id)
+  # and the web manifests of the pages (`name` is the title).
   id=$('{{just_executable}}' _name)
   title=$('{{just_executable}}' _appgui title)
   bad=0

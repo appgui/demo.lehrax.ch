@@ -137,13 +137,13 @@ _android_metadata $key:
   cargo metadata --no-deps --format-version 1 \
     | jq -er ".packages[] | select(.name == \"platform_android\") | .metadata.android$query"
 
-# Runs a command in `dir`, where the x86_64 tools of the SDK work. Google ships none for ARM Linux:
-# they need an x86_64 emulator there (FEX), and with the 16 KiB pages of Apple Silicon FEX only runs
-# inside a microVM (muvm).
+# Runs a command in `dir`, where the x86_64 tools of the SDK work.
 [no-exit-message]
 [script]
 _x86 $dir *command:
   #!/usr/bin/env sh
+  # Google ships none for ARM Linux: they need an x86_64 emulator there (FEX), and with the 16 KiB
+  # pages of Apple Silicon FEX only runs inside a microVM (muvm).
   dir=$(realpath "$dir")
   shift
   if [ "$(uname -s)-$(uname -m)" != Linux-aarch64 ] || [ "$(getconf PAGESIZE)" = 4096 ]; then

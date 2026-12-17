@@ -57,14 +57,13 @@ _appimage $profile $features:
   appimagetool "$app" "$out/$name.AppImage"
   printf 'AppImage: %s\n' "$out/$name.AppImage"
 
-# A desktop picks the icon of a window, of the task bar and of the notifications by the application
-# id (the package name), which the desktop file carries. Writes under XDG_DATA_HOME (~/.local/share)
-# only.
-#
 # Linux: gives the app its icon and a menu entry for this user.
 [script]
 install_desktop $binary="": _icons
   #!/usr/bin/env sh
+  # A desktop picks the icon of a window, of the task bar and of the notifications by the
+  # application id (the package name), which the desktop file carries. Writes under XDG_DATA_HOME
+  # (~/.local/share) only.
   name=$('{{just_executable}}' _name)
   binary=$(realpath -e "${binary:-target/release/$name}") \
     || { echo "install_desktop: no binary there (just release first)" >&2; exit 1; }
