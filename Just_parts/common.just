@@ -7,6 +7,9 @@ import "secrets.just"
 # The Windows program that any machine builds: no Windows SDK is needed for the GNU one.
 windows_target := "x86_64-pc-windows-gnu"
 
+# Everything CI checks, the cheap checks first: advisories, then lint, then the tests.
+verify: audit lint test
+
 # Secrets, formatting, and clippy for every platform the project has.
 [script]
 lint: secrets _lint_policy

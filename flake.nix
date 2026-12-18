@@ -100,6 +100,8 @@
               rust-analyzer
 
               # Tools
+              just # CI runs every job as `nix develop --command just <recipe>`
+              git # `just secrets` asks it which files are tracked
               gitleaks # `just secrets` scans with it
               cargo-audit # `just audit` reads the advisories with it
               jq # the recipes read names from `cargo metadata`
